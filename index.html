@@ -53,7 +53,7 @@ h1 span{background:linear-gradient(90deg,#818cf8,#22d3ee);-webkit-background-cli
 .ranges button{flex:1;background:transparent;border:1px solid var(--bd);color:var(--mut);padding:8px 0;border-radius:12px;font-weight:600;cursor:pointer}
 .ranges button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .cwrap{position:relative;height:260px}
-.note{font-size:12px;color:#fbbf24;margin-bottom:10px}
+.note{font-size:12px;color:#fbbf24;margin-bottom:10px;line-height:1.4}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{padding:13px}.stat small{color:var(--mut);font-size:12px}.stat b{display:block;font-size:16px;margin-top:4px}
@@ -139,30 +139,32 @@ async function chartRaw(sym,range,int){
  for(const h of["query1","query2"])for(const p of PROX)ps.push(tfetch(p(u(h))).then(j=>{if(!j.chart||!j.chart.result)throw 0;return j}));
  return(await anyOf(ps)).chart.result[0];
 }
-function parse(d){
+function parse(d,intra){
  const q=d.indicators.quote[0],T=[],C=[],H=[],L=[];
  (d.timestamp||[]).forEach((t,i)=>{if(q.close[i]!=null){T.push(t*1000);C.push(q.close[i]);H.push(q.high[i]);L.push(q.low[i])}});
  const m=d.meta,p=m.regularMarketPrice??C.at(-1);
- let prev=C.length>1?C[C.length-2]:m.chartPreviousClose;
- if(m.previousClose)prev=m.previousClose;
- return{T,C,H,L,m,p,prev};
+ let prev=intra?m.chartPreviousClose:(C.length>1?C[C.length-2]:m.chartPreviousClose);
+ if(!intra&&m.previousClose)prev=m.previousClose;
+ return{T,C,H,L,m,p,prev,src:""};
 }
 const mk=(sym,C,T,src,cur)=>({sym,p:C.at(-1),prev:C.length>1?C.at(-2):null,C,T,cur,name:sym,time:T.at(-1)/1000,ok:1,src});
 
-let FXP=null;
-function fxData(){
- if(FXP)return FXP;
- const s=new Date(Date.now()-45*864e5).toISOString().slice(0,10);
- FXP=anyOf([tfetch(`https://api.frankfurter.dev/v1/${s}..?base=USD&symbols=TRY,EUR,GBP`),tfetch(`https://api.frankfurter.app/${s}..?from=USD&to=TRY,EUR,GBP`)].map(p=>p.then(j=>{if(!j.rates)throw 0;return j})));
- FXP.catch(()=>{FXP=null});return FXP;
+const FXC={};
+function fxData(days=45){
+ if(FXC[days])return FXC[days];
+ const s=new Date(Date.now()-days*864e5).toISOString().slice(0,10);
+ const p=anyOf([tfetch(`https://api.frankfurter.dev/v1/${s}..?base=USD&symbols=TRY,EUR,GBP`),tfetch(`https://api.frankfurter.app/${s}..?from=USD&to=TRY,EUR,GBP`)].map(x=>x.then(j=>{if(!j.rates)throw 0;return j})));
+ FXC[days]=p;p.catch(()=>{delete FXC[days]});return p;
 }
-async function fxAlt(sym){
- const j=await fxData(),ds=Object.keys(j.rates).sort(),C=[],T=[];
+const FXS=["USDTRY=X","EURTRY=X","GBPTRY=X","EURUSD=X"];
+function fxSeries(sym,j){
+ const ds=Object.keys(j.rates).sort(),C=[],T=[];
  ds.forEach(d=>{const r=j.rates[d];let v;
   if(sym=="USDTRY=X")v=r.TRY;else if(sym=="EURTRY=X")v=r.TRY/r.EUR;else if(sym=="GBPTRY=X")v=r.TRY/r.GBP;else v=1/r.EUR;
   if(v){C.push(v);T.push(Date.parse(d))}});
- return mk(sym,C,T,"ECB","");
+ return{C,T};
 }
+async function fxAlt(sym){const {C,T}=fxSeries(sym,await fxData(45));return mk(sym,C,T,"ECB","")}
 async function metalAlt(sym,code){
  const j=await tfetch("https://api.gold-api.com/price/"+code);
  if(!j.price)throw 0;
@@ -172,10 +174,13 @@ async function metalAlt(sym,code){
  localStorage.setItem(k,JSON.stringify(nh));
  return mk(sym,ds.map(d=>nh[d]),ds.map(d=>Date.parse(d)),"GoldAPI","USD");
 }
+const BINH=["https://data-api.binance.vision","https://api.binance.com"];
+const BIN={"BTC-USD":"BTCUSDT","ETH-USD":"ETHUSDT","GC=F":"PAXGUSDT"};
+const BR={"1G":["5m",288],"5G":["15m",480],"1Ay":["1d",30],"3Ay":["1d",90],"1Yıl":["1d",365],"5Yıl":["1w",260]};
+const klines=(pair,i,l)=>anyOf(BINH.map(h=>tfetch(`${h}/api/v3/klines?symbol=${pair}&interval=${i}&limit=${l}`).then(a=>{if(!Array.isArray(a)||!a.length)throw 0;return a})));
 async function binAlt(sym,pair,cg){
  try{
-  const q=`symbol=${pair}&interval=1d&limit=40`;
-  const a=await anyOf(["https://data-api.binance.vision","https://api.binance.com"].map(h=>tfetch(`${h}/api/v3/klines?${q}`).then(a=>{if(!Array.isArray(a))throw 0;return a})));
+  const a=await klines(pair,"1d",40);
   return mk(sym,a.map(k=>+k[4]),a.map(k=>k[0]),"Binance","USD");
  }catch(e){
   const j=await tfetch(`https://api.coingecko.com/api/v3/coins/${cg}/market_chart?vs_currency=usd&days=40&interval=daily`);
@@ -184,13 +189,34 @@ async function binAlt(sym,pair,cg){
 }
 const ALT={
  "USDTRY=X":()=>fxAlt("USDTRY=X"),"EURTRY=X":()=>fxAlt("EURTRY=X"),"GBPTRY=X":()=>fxAlt("GBPTRY=X"),"EURUSD=X":()=>fxAlt("EURUSD=X"),
- "GC=F":()=>metalAlt("GC=F","XAU"),"SI=F":()=>metalAlt("SI=F","XAG"),
+ "GC=F":async()=>{try{return await binAlt("GC=F","PAXGUSDT","pax-gold")}catch(e){return metalAlt("GC=F","XAU")}},
+ "SI=F":()=>metalAlt("SI=F","XAG"),
  "BTC-USD":()=>binAlt("BTC-USD","BTCUSDT","bitcoin"),"ETH-USD":()=>binAlt("ETH-USD","ETHUSDT","ethereum")
 };
+const FXD={"1G":45,"5G":45,"1Ay":45,"3Ay":95,"1Yıl":370,"5Yıl":1830};
+async function altChart(sym){
+ if(BIN[sym]){
+  const [i,l]=BR[rk],a=await klines(BIN[sym],i,l);
+  const T=a.map(k=>k[0]),C=a.map(k=>+k[4]),H=a.map(k=>+k[2]),L=a.map(k=>+k[3]);
+  const ppd=i=="5m"?288:i=="15m"?96:1,dh=H.slice(-ppd),dl=L.slice(-ppd);
+  const prev=i=="1d"&&C.length>1?C.at(-2):C[0];
+  return{T,C,p:C.at(-1),prev,src:sym=="GC=F"?"Kaynak: Binance PAXG (altına endeksli token, spot ons fiyatından küçük sapma olabilir)":"Kaynak: Binance",
+   m:{currency:"USD",shortName:sym,regularMarketTime:T.at(-1)/1000,regularMarketDayHigh:Math.max(...dh),regularMarketDayLow:Math.min(...dl),
+   fiftyTwoWeekHigh:l>=365?Math.max(...H):null,fiftyTwoWeekLow:l>=365?Math.min(...L):null}};
+ }
+ if(FXS.includes(sym)){
+  const {C,T}=fxSeries(sym,await fxData(FXD[rk]));
+  if(!C.length)throw 0;
+  return{T,C,p:C.at(-1),prev:C.length>1?C.at(-2):null,src:"Kaynak: ECB günlük referans kuru (gün içi değişim yok)",
+   m:{currency:"",shortName:sym,regularMarketTime:T.at(-1)/1000,fiftyTwoWeekHigh:FXD[rk]>=370?Math.max(...C):null,fiftyTwoWeekLow:FXD[rk]>=370?Math.min(...C):null}};
+ }
+ throw 0;
+}
+
 function setQ(o){fresh[o.sym]=1;Q[o.sym]=o;try{localStorage.setItem("q_"+o.sym,JSON.stringify(o))}catch(e){}renderCards()}
 function quote(sym){
  let yOK=false;
- const y=chartRaw(sym,"1mo","1d").then(d=>{const x=parse(d);yOK=true;
+ const y=chartRaw(sym,"1mo","1d").then(d=>{const x=parse(d,false);yOK=true;
   setQ({sym,p:x.p,prev:x.prev,C:x.C,T:x.T,cur:x.m.currency,name:x.m.shortName||sym,time:x.m.regularMarketTime,ok:1,src:"Yahoo"})});
  const a=ALT[sym]?ALT[sym]().then(o=>{if(!yOK)setQ(o)}):Promise.reject();
  return Promise.allSettled([y,a]).then(()=>{
@@ -218,7 +244,7 @@ function cardHTML(s,name,ic){
  const o=s=="GRAM"?gram():Q[s];
  if(!o)return`<div class="sk"></div>`;
  if(o.err)return`<div class="glass card" onclick="openSym('${s}')"><div class="n">${ic} ${name}</div><div class="p" style="font-size:14px;color:var(--mut)">Veri yok</div><div class="n">Kaynağa ulaşılamadı</div></div>`;
- const c=chg(o),up=c?c.ch>=0:true,d=o.p>=100?2:o.p>=10?2:4;
+ const c=chg(o),up=c?c.ch>=0:true,d=o.p>=10?2:4;
  return`<div class="glass card ${cur==s?"sel":""}" onclick="openSym('${s}')"><div class="n">${ic} ${name}${o.stale?" • eski":""}</div><div class="p">${f(o.p,d)}</div><div class="c ${c?(up?"up":"dn"):""}">${c?(up?"▲":"▼")+" "+f(Math.abs(c.pc))+"%":"—"}</div>${spark(o.C,up)}</div>`;
 }
 function renderCards(){
@@ -228,7 +254,7 @@ function renderCards(){
 }
 async function loadMarkets(){
  $("rf").classList.add("sp");$("st").textContent="Piyasa verileri alınıyor…";$("dot").className="dot";
- fresh={};FXP=null;
+ fresh={};for(const k in FXC)delete FXC[k];
  for(const [s] of ALL){if(s!="GRAM"&&!Q[s]){try{const c=JSON.parse(localStorage.getItem("q_"+s));if(c)Q[s]={...c,stale:1}}catch(e){}}}
  renderCards();
  const syms=ALL.map(x=>x[0]).filter(s=>s!="GRAM");
@@ -273,15 +299,20 @@ $("goBtn").onclick=go;$("q").addEventListener("keydown",e=>{if(e.key=="Enter")go
 async function loadDetail(sym){
  cur=sym;renderCards();
  $("det").innerHTML='<div class="sk" style="height:180px;margin-bottom:12px"></div><div class="sk" style="height:300px"></div>';
- let d,note="";
- try{const [r,i]=RG[rk];d=parse(await chartRaw(sym,r,i))}
+ let d,note="",srcNote="";
+ const intraR=rk=="1G"||rk=="5G";
+ try{const [r,i]=RG[rk];d=parse(await chartRaw(sym,r,i),intraR)}
  catch(e){
-  const o=Q[sym];
-  if(o&&o.C&&o.C.length>1){
-   d={T:o.T&&o.T.length==o.C.length?o.T:o.C.map((_,i)=>Date.now()-(o.C.length-i)*864e5),C:o.C,p:o.p,prev:o.prev,m:{currency:o.cur,shortName:o.name,regularMarketTime:o.time}};
-   note="⚠️ Canlı grafik kaynağına ulaşılamadı; son günlük veriler gösteriliyor.";
-  }else{
-   $("det").innerHTML=`<div class="glass err">⚠️ ${esc(sym)} için veri alınamadı.<br>BIST için sonuna .IS ekle (THYAO.IS). Bağlantını kontrol edip tekrar dene.<br><br><button class="btn" onclick="loadDetail('${esc(sym)}')">Tekrar dene</button></div>`;return;
+  try{d=await altChart(sym);srcNote=d.src}
+  catch(e2){
+   const o=Q[sym];
+   if(o&&o.p!=null){
+    const C=o.C&&o.C.length?o.C:[o.p];
+    d={T:o.T&&o.T.length==C.length?o.T:C.map((_,i)=>Date.now()-(C.length-i)*864e5),C,p:o.p,prev:o.prev,m:{currency:o.cur,shortName:o.name,regularMarketTime:o.time}};
+    note="⚠️ Canlı grafik kaynağına ulaşılamadı; eldeki son veriler gösteriliyor.";
+   }else{
+    $("det").innerHTML=`<div class="glass err">⚠️ ${esc(sym)} için veri alınamadı.<br>BIST için sonuna .IS ekle (THYAO.IS). Bağlantını kontrol edip tekrar dene.<br><br><button class="btn" onclick="loadDetail('${esc(sym)}')">Tekrar dene</button></div>`;return;
+   }
   }
  }
  const A=analyze(d.C),m=d.m,dec=d.p<10?4:2;
@@ -294,27 +325,26 @@ async function loadDetail(sym){
  <div class="glass hero"><div class="name">${esc(m.longName||m.shortName||sym)} • ${esc(m.fullExchangeName||m.exchangeName||sym)}</div>
   <div class="price">${f(d.p,dec)} <small style="font-size:15px;color:var(--mut)">${esc(m.currency||"")}</small></div>
   <div class="${cls}" style="font-weight:700">${c?(c.ch>=0?"▲ ":"▼ ")+f(Math.abs(c.ch),dec)+" ("+f(Math.abs(c.pc))+"%)":"—"}</div>
-  <div class="name" style="margin-top:6px">Son veri: ${dt}</div></div>
+  <div class="name" style="margin-top:6px">Son veri: ${dt}</div>${srcNote?`<div class="name" style="margin-top:4px;color:#fbbf24">${esc(srcNote)}</div>`:""}</div>
  <div class="stats">
-  <div class="glass stat"><small>Gün Yüksek</small><b>${f(m.regularMarketDayHigh)}</b></div>
-  <div class="glass stat"><small>Gün Düşük</small><b>${f(m.regularMarketDayLow)}</b></div>
-  <div class="glass stat"><small>52H Yüksek</small><b>${f(m.fiftyTwoWeekHigh)}</b></div>
-  <div class="glass stat"><small>52H Düşük</small><b>${f(m.fiftyTwoWeekLow)}</b></div></div>
+  <div class="glass stat"><small>Gün Yüksek</small><b>${f(m.regularMarketDayHigh,dec)}</b></div>
+  <div class="glass stat"><small>Gün Düşük</small><b>${f(m.regularMarketDayLow,dec)}</b></div>
+  <div class="glass stat"><small>52H Yüksek</small><b>${f(m.fiftyTwoWeekHigh,dec)}</b></div>
+  <div class="glass stat"><small>52H Düşük</small><b>${f(m.fiftyTwoWeekLow,dec)}</b></div></div>
  <div class="glass chartbox">${note?`<div class="note">${note}</div>`:`<div class="ranges">${Object.keys(RG).map(k=>`<button class="${k==rk?"on":""}" onclick="rk='${k}';loadDetail(cur)">${k}</button>`).join("")}</div>`}<div class="cwrap"><canvas id="ch"></canvas></div></div>
  <div class="glass sig"><h3>🧠 Teknik Analiz</h3>
   <div class="verdict"><div class="gauge" style="background:conic-gradient(${col} ${(ratio+1)*50}%,rgba(255,255,255,.08) 0)"><span style="color:${col}">${lbl}</span></div>
   <div style="font-size:13px;color:var(--mut)">${A.n} göstergenin ortalamasına göre genel sinyal.</div></div>
-  ${A.out.map(o=>`<div class="row"><span>${o[0]}</span><span class="tag ${o[2]}">${o[1]}</span></div>`).join("")||'<div class="row">Yeterli veri yok</div>'}</div>`;
- draw(d.T,d.C,cls);
+  ${A.out.map(o=>`<div class="row"><span>${o[0]}</span><span class="tag ${o[2]}">${o[1]}</span></div>`).join("")||'<div class="row">Yeterli veri yok (grafik aralığını uzat)</div>'}</div>`;
+ draw(d.T,d.C,cls,intraR);
 }
-function draw(T,C,cls){
+function draw(T,C,cls,intra){
  if(typeof Chart=="undefined")return;
  const ctx=$("ch").getContext("2d"),color=cls=="up"?"#22c55e":"#ef4444";
  const g=ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,color+"66");g.addColorStop(1,color+"00");
  if(chart)chart.destroy();
- const intra=rk=="1G"||rk=="5G";
  chart=new Chart(ctx,{type:"line",data:{labels:T.map(t=>new Date(t).toLocaleString("tr-TR",intra?{day:"2-digit",hour:"2-digit",minute:"2-digit"}:{day:"2-digit",month:"short"})),
-  datasets:[{data:C,borderColor:color,backgroundColor:g,fill:true,tension:.25,pointRadius:0,borderWidth:2},
+  datasets:[{data:C,borderColor:color,backgroundColor:g,fill:true,tension:.25,pointRadius:C.length<3?4:0,borderWidth:2},
   {data:sma(C,20),borderColor:"#f59e0b",borderWidth:1,pointRadius:0,borderDash:[4,3]}]},
   options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:"index"},plugins:{legend:{display:false}},
   scales:{x:{ticks:{color:"#8b94a8",maxTicksLimit:5},grid:{display:false}},y:{position:"right",ticks:{color:"#8b94a8"},grid:{color:"rgba(255,255,255,.05)"}}}}});
