@@ -2,413 +2,243 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Borsa Analiz Pro • 15 dk gecikmeli</title>
+<title>Borsa Analiz Pro</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{--bg:#070b14;--card:rgba(255,255,255,.055);--bd:rgba(255,255,255,.09);--tx:#e8ecf5;--mut:#8b94a8;--up:#22c55e;--dn:#ef4444;--ac:#6366f1}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;
-background:radial-gradient(900px 500px at 8% -10%,#312e81 0,transparent 60%),radial-gradient(800px 500px at 100% 0,#0e7490 0,transparent 55%),var(--bg);
-background-attachment:fixed;padding:env(safe-area-inset-top) 14px 96px}
-.wrap{max-width:960px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 2px 10px;gap:8px}
-h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.3px}
-h1 span{background:linear-gradient(90deg,#818cf8,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.badge{font-size:11px;padding:4px 10px;border-radius:99px;background:rgba(245,158,11,.14);color:#fbbf24;border:1px solid rgba(245,158,11,.3);white-space:nowrap}
-.hr{display:flex;gap:6px;align-items:center}
-.inst{font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--ac);background:rgba(99,102,241,.2);color:#c7d2fe;font-weight:700;cursor:pointer}
-.status{font-size:11px;color:var(--mut);margin:0 2px 10px;display:flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;background:#64748b;flex:none}.dot.ok{background:var(--up);box-shadow:0 0 8px var(--up)}.dot.bad{background:var(--dn)}
-.glass{background:var(--card);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.ticker{overflow:hidden;white-space:nowrap;padding:10px 0;margin-bottom:12px}
-.ticker .track{display:inline-block;padding-left:100%;animation:mq 70s linear infinite}
-.ticker span{margin:0 18px;font-size:13px;font-weight:600}
-@keyframes mq{to{transform:translateX(-100%)}}
-.tab{display:none}.tab.on{display:block;animation:fi .3s}
-@keyframes fi{from{opacity:0;transform:translateY(6px)}}
-.sec{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:16px 4px 8px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{padding:13px;cursor:pointer;transition:transform .15s,border-color .15s;position:relative;overflow:hidden;min-height:112px}
-.card:active{transform:scale(.97)}.card.sel{border-color:var(--ac)}
-.card .n{font-size:12px;color:var(--mut)}
-.card .p{font-size:20px;font-weight:800;margin:4px 0 2px}
-.card .c{font-size:13px;font-weight:700}
-.card svg{position:absolute;right:0;bottom:0;width:55%;height:38px}
-.up{color:var(--up)}.dn{color:var(--dn)}
-.sk{height:112px;border-radius:20px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04));background-size:200% 100%;animation:sh 1.2s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.search{display:flex;gap:8px;padding:8px;margin:12px 0}
-.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--tx);font-size:16px;padding:10px 12px;text-transform:uppercase}
-.btn{border:0;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-weight:700;padding:10px 18px;border-radius:14px;font-size:15px;cursor:pointer}
-.hero{padding:18px;margin-bottom:12px}
-.name{color:var(--mut);font-size:13px}
-.price{font-size:38px;font-weight:800;margin:4px 0}
-.chartbox{padding:14px;margin-bottom:12px}
-.ranges{display:flex;gap:6px;margin-bottom:10px}
-.ranges button{flex:1;background:transparent;border:1px solid var(--bd);color:var(--mut);padding:8px 0;border-radius:12px;font-weight:600;cursor:pointer}
-.ranges button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.cwrap{position:relative;height:260px}
-.note{font-size:12px;color:#fbbf24;margin-bottom:10px;line-height:1.4}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
-@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{padding:13px}.stat small{color:var(--mut);font-size:12px}.stat b{display:block;font-size:16px;margin-top:4px}
-.sig{padding:16px;margin-bottom:12px}.sig h3{margin:0 0 12px;font-size:15px}
-.verdict{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.gauge{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;flex:none}
-.gauge span{background:#0b0f1a;border-radius:50%;width:68px;height:68px;display:grid;place-items:center;font-weight:800;font-size:12px;text-align:center}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--bd);font-size:14px}
-.tag{font-weight:700}
-.news a{display:block;padding:14px;border-top:1px solid var(--bd);color:var(--tx);text-decoration:none}
-.news a:first-child{border-top:0}
-.news .t{font-weight:700;font-size:15px;line-height:1.35}
-.news .m{font-size:11px;color:var(--mut);margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.news .d{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.45}
-.pill{padding:2px 8px;border-radius:99px;background:rgba(99,102,241,.2);color:#a5b4fc;font-weight:700}
-.err{padding:16px;color:#fca5a5;text-align:center;font-size:14px;line-height:1.5}
-.foot{color:var(--mut);font-size:11px;text-align:center;margin-top:20px;line-height:1.6}
-.nav{position:fixed;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(7,11,20,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--bd);display:flex;justify-content:center;gap:6px;z-index:9}
-.nav button{flex:1;max-width:180px;background:transparent;border:0;color:var(--mut);padding:8px 0;border-radius:14px;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.nav button i{font-style:normal;font-size:20px}
-.nav button.on{color:#fff;background:rgba(99,102,241,.25)}
-.fab{position:fixed;right:14px;bottom:84px;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-size:20px;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.fab.sp{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;background:radial-gradient(900px 500px at 8% -10%,#312e81 0,transparent 60%),radial-gradient(800px 500px at 100% 0,#0e7490 0,transparent 55%),var(--bg);background-attachment:fixed;padding:env(safe-area-inset-top) 14px 96px}.wrap{max-width:960px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 2px 10px;gap:8px}h1{font-size:19px;margin:0;font-weight:800}h1 span{background:linear-gradient(90deg,#818cf8,#22d3ee);-webkit-background-clip:text;color:transparent}.hr{display:flex;gap:6px;align-items:center}.badge,.pill{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(245,158,11,.14);color:#fbbf24;border:1px solid rgba(245,158,11,.3);white-space:nowrap}.inst{font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--ac);background:rgba(99,102,241,.2);color:#c7d2fe;font-weight:700}
+.status{font-size:11px;color:var(--mut);margin:0 2px 10px;display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#64748b}.dot.ok{background:var(--up);box-shadow:0 0 8px var(--up)}.dot.bad{background:var(--dn)}
+.glass{background:var(--card);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.ticker{overflow:hidden;white-space:nowrap;padding:10px 0;margin-bottom:12px}.track{display:inline-block;padding-left:100%;animation:mq 75s linear infinite}.ticker span{margin:0 18px;font-size:13px;font-weight:600}@keyframes mq{to{transform:translateX(-100%)}}
+.tab{display:none}.tab.on{display:block;animation:fi .3s}@keyframes fi{from{opacity:0;transform:translateY(6px)}}.sec{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:16px 4px 8px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{padding:13px;cursor:pointer;transition:.15s;position:relative;overflow:hidden;min-height:112px}.card:active{transform:scale(.97)}.card.sel{border-color:var(--ac)}.n{font-size:12px;color:var(--mut)}.p{font-size:20px;font-weight:800;margin:4px 0 2px}.c{font-size:13px;font-weight:700}.card svg{position:absolute;right:0;bottom:0;width:55%;height:38px}.up{color:var(--up)}.dn{color:var(--dn)}
+.sk{height:112px;border-radius:20px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04));background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.search{display:flex;gap:8px;padding:8px;margin:12px 0}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--tx);font-size:16px;padding:10px 12px;text-transform:uppercase}.btn{border:0;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-weight:700;padding:10px 18px;border-radius:14px;font-size:15px}.hero{padding:18px;margin-bottom:12px}.name{color:var(--mut);font-size:13px}.price{font-size:38px;font-weight:800;margin:4px 0}.chartbox{padding:14px;margin-bottom:12px}.ranges{display:flex;gap:6px;margin-bottom:10px}.ranges button{flex:1;background:transparent;border:1px solid var(--bd);color:var(--mut);padding:8px 0;border-radius:12px;font-weight:600}.ranges button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.cwrap{position:relative;height:260px}.note{font-size:12px;color:#fbbf24;margin-bottom:10px;line-height:1.4}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}.stat{padding:13px}.stat small{color:var(--mut);font-size:12px}.stat b{display:block;font-size:16px;margin-top:4px}.sig{padding:16px;margin-bottom:12px}.sig h3{margin:0 0 12px;font-size:15px}.verdict{display:flex;align-items:center;gap:14px;margin-bottom:14px}.gauge{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;flex:none}.gauge span{background:#0b0f1a;border-radius:50%;width:68px;height:68px;display:grid;place-items:center;font-weight:800;font-size:12px;text-align:center}.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--bd);font-size:14px}.tag{font-weight:700}.news a{display:block;padding:14px;border-top:1px solid var(--bd);color:var(--tx);text-decoration:none}.news a:first-child{border-top:0}.news .t{font-weight:700;font-size:15px;line-height:1.35}.news .m{font-size:11px;color:var(--mut);margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.news .d{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.45}.err{padding:16px;color:#fca5a5;text-align:center;font-size:14px;line-height:1.5}.foot{color:var(--mut);font-size:11px;text-align:center;margin-top:20px;line-height:1.6}.nav{position:fixed;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(7,11,20,.88);backdrop-filter:blur(16px);border-top:1px solid var(--bd);display:flex;justify-content:center;gap:6px;z-index:9}.nav button{flex:1;max-width:180px;background:transparent;border:0;color:var(--mut);padding:8px 0;border-radius:14px;font-size:12px;font-weight:700}.nav button i{font-style:normal;font-size:20px}.nav button.on{color:#fff;background:rgba(99,102,241,.25)}.fab{position:fixed;right:14px;bottom:84px;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-size:20px;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.4)}.fab.sp{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>📈 Borsa <span>Analiz Pro</span></h1><div class="hr"><button class="inst" id="inst" style="display:none">📲 Yükle</button><span class="badge">⏱ ~15 dk gecikmeli</span></div></header>
+<header><h1>📈 Borsa <span>Analiz Pro</span></h1><div class="hr"><button class="inst" id="inst" style="display:none">📲 Yükle</button><span class="badge">⏱ Gecikmeli / kaynağa göre</span></div></header>
 <div class="status"><span class="dot" id="dot"></span><span id="st">Yükleniyor…</span></div>
 <div class="glass ticker"><div class="track" id="tick">Veriler yükleniyor…</div></div>
 
 <section class="tab on" id="t-mkt">
- <div class="sec">Döviz &amp; Altın</div><div class="grid" id="g1"></div>
- <div class="sec">Emtia &amp; Kripto</div><div class="grid" id="g2"></div>
- <div class="sec">Endeksler</div><div class="grid" id="g3"></div>
+<div class="sec">Döviz & Altın</div><div class="grid" id="g1"></div>
+<div class="sec">Emtia & Kripto</div><div class="grid" id="g2"></div>
+<div class="sec">Endeksler</div><div class="grid" id="g3"></div>
 </section>
 
 <section class="tab" id="t-ana">
- <div class="glass search"><input id="q" placeholder="THYAO.IS, AAPL, GC=F, BTC-USD" autocapitalize="characters" autocomplete="off"><button class="btn" id="goBtn">Ara</button></div>
- <div id="det"><div class="glass err">Piyasalar sekmesinden bir karta dokun veya sembol ara.</div></div>
+<div class="glass search"><input id="q" placeholder="THYAO.IS, AAPL, GC=F, BTC-USD" autocapitalize="characters" autocomplete="off"><button class="btn" id="goBtn">Ara</button></div>
+<div id="det"><div class="glass err">Piyasalardan bir karta dokun veya sembol ara.</div></div>
 </section>
 
 <section class="tab" id="t-news">
- <div class="sec">Bloomberg • Ekonomi &amp; Piyasa <span id="trs"></span></div>
- <div class="glass news" id="news"></div>
+<div class="sec">Ekonomi & Piyasa Haberleri <span id="trs"></span></div>
+<div class="glass news" id="news"></div>
 </section>
 
-<p class="foot">Veriler Yahoo Finance, ECB (Frankfurter), gold-api ve Binance kaynaklıdır; haberler Bloomberg RSS'ten alınıp Türkçeye çevrilir.<br>Fiyatlar ~15 dk gecikmelidir. Gram altın = ons × USD/TL ÷ 31,1035 formülüyle hesaplanır.<br>Teknik göstergeler eğitim amaçlıdır; yatırım tavsiyesi değildir.</p>
+<p class="foot">Fiyatlar ve gecikme kaynaklara göre değişebilir. Gram altın yaklaşık olarak ons altın × USD/TRY ÷ 31,1035 ile hesaplanır.<br>Teknik göstergeler eğitim amaçlıdır; yatırım tavsiyesi değildir.</p>
 </div>
 
 <button class="fab" id="rf" title="Yenile">🔄</button>
-<nav class="nav">
-<button class="on" data-t="t-mkt"><i>📊</i>Piyasalar</button>
-<button data-t="t-ana"><i>🧠</i>Analiz</button>
-<button data-t="t-news"><i>📰</i>Haberler</button>
-</nav>
+<nav class="nav"><button class="on" data-t="t-mkt"><i>📊</i>Piyasalar</button><button data-t="t-ana"><i>🧠</i>Analiz</button><button data-t="t-news"><i>📰</i>Haberler</button></nav>
 
 <script>
 const $=id=>document.getElementById(id);
-const f=(n,d=2)=>n==null||isNaN(n)?"-":Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const dayKey=()=>new Date().toISOString().slice(0,10);
-
+const f=(n,d=2)=>n==null||!isFinite(Number(n))?"-":Number(n).toLocaleString("tr-TR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const GROUPS={
- g1:[["USDTRY=X","Dolar / TL","💵"],["EURTRY=X","Euro / TL","💶"],["GBPTRY=X","Sterlin / TL","💷"],["GRAM","Gram Altın (TL)","🥇"],["GC=F","Ons Altın (USD)","🪙"],["EURUSD=X","EUR / USD","💱"]],
- g2:[["SI=F","Gümüş (USD)","🥈"],["BZ=F","Brent Petrol","🛢️"],["BTC-USD","Bitcoin","₿"],["ETH-USD","Ethereum","Ξ"]],
- g3:[["XU100.IS","BIST 100","🇹🇷"],["^GSPC","S&P 500","🇺🇸"],["^IXIC","Nasdaq","💻"],["^GDAXI","DAX","🇩🇪"]]
-};
+g1:[["USDTRY=X","Dolar / TL","💵"],["EURTRY=X","Euro / TL","💶"],["GBPTRY=X","Sterlin / TL","💷"],["GRAM","Gram Altın","🥇"],["GC=F","Ons Altın","🪙"],["EURUSD=X","EUR / USD","💱"]],
+g2:[["SI=F","Gümüş","🥈"],["BZ=F","Brent Petrol","🛢️"],["BTC-USD","Bitcoin","₿"],["ETH-USD","Ethereum","Ξ"]],
+g3:[["XU100.IS","BIST 100","🇹🇷"],["^GSPC","S&P 500","🇺🇸"],["^IXIC","Nasdaq","💻"],["^GDAXI","DAX","🇩🇪"]]};
 const ALL=Object.values(GROUPS).flat();
-const RG={"1G":["1d","5m"],"5G":["5d","15m"],"1Ay":["1mo","1d"],"3Ay":["3mo","1d"],"1Yıl":["1y","1d"],"5Yıl":["5y","1wk"]};
-let rk="3Ay",cur=null,chart=null,Q={},fresh={};
-
-const PROX=[u=>u,u=>"https://corsproxy.io/?"+encodeURIComponent(u),u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)];
-function tfetch(url,ms=8000,type="json"){
- const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
- return fetch(url,{signal:c.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return type=="json"?r.json():r.text()}).finally(()=>clearTimeout(t));
-}
-function anyOf(ps){return new Promise((ok,no)=>{let n=ps.length;if(!n)no();ps.forEach(p=>p.then(ok,()=>{if(--n==0)no(new Error("fail"))}))})}
-
-async function chartRaw(sym,range,int){
- const u=h=>`https://${h}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${int}`;
- const ps=[];
- for(const h of["query1","query2"])for(const p of PROX)ps.push(tfetch(p(u(h))).then(j=>{if(!j.chart||!j.chart.result)throw 0;return j}));
- return(await anyOf(ps)).chart.result[0];
-}
-function parse(d,intra){
- const q=d.indicators.quote[0],T=[],C=[],H=[],L=[];
- (d.timestamp||[]).forEach((t,i)=>{if(q.close[i]!=null){T.push(t*1000);C.push(q.close[i]);H.push(q.high[i]);L.push(q.low[i])}});
- const m=d.meta,p=m.regularMarketPrice??C.at(-1);
- let prev=intra?m.chartPreviousClose:(C.length>1?C[C.length-2]:m.chartPreviousClose);
- if(!intra&&m.previousClose)prev=m.previousClose;
- return{T,C,H,L,m,p,prev,src:""};
-}
-const mk=(sym,C,T,src,cur)=>({sym,p:C.at(-1),prev:C.length>1?C.at(-2):null,C,T,cur,name:sym,time:T.at(-1)/1000,ok:1,src});
-
-const FXC={};
-function fxData(days=45){
- if(FXC[days])return FXC[days];
- const s=new Date(Date.now()-days*864e5).toISOString().slice(0,10);
- const p=anyOf([tfetch(`https://api.frankfurter.dev/v1/${s}..?base=USD&symbols=TRY,EUR,GBP`),tfetch(`https://api.frankfurter.app/${s}..?from=USD&to=TRY,EUR,GBP`)].map(x=>x.then(j=>{if(!j.rates)throw 0;return j})));
- FXC[days]=p;p.catch(()=>{delete FXC[days]});return p;
-}
-const FXS=["USDTRY=X","EURTRY=X","GBPTRY=X","EURUSD=X"];
-function fxSeries(sym,j){
- const ds=Object.keys(j.rates).sort(),C=[],T=[];
- ds.forEach(d=>{const r=j.rates[d];let v;
-  if(sym=="USDTRY=X")v=r.TRY;else if(sym=="EURTRY=X")v=r.TRY/r.EUR;else if(sym=="GBPTRY=X")v=r.TRY/r.GBP;else v=1/r.EUR;
-  if(v){C.push(v);T.push(Date.parse(d))}});
- return{C,T};
-}
-async function fxAlt(sym){const {C,T}=fxSeries(sym,await fxData(45));return mk(sym,C,T,"ECB","")}
-async function metalAlt(sym,code){
- const j=await tfetch("https://api.gold-api.com/price/"+code);
- if(!j.price)throw 0;
- const k="h_"+sym;let h={};try{h=JSON.parse(localStorage.getItem(k)||"{}")}catch(e){}
- h[dayKey()]=j.price;
- const ds=Object.keys(h).sort().slice(-40),nh={};ds.forEach(d=>nh[d]=h[d]);
- localStorage.setItem(k,JSON.stringify(nh));
- return mk(sym,ds.map(d=>nh[d]),ds.map(d=>Date.parse(d)),"GoldAPI","USD");
-}
-const BINH=["https://data-api.binance.vision","https://api.binance.com"];
-const BIN={"BTC-USD":"BTCUSDT","ETH-USD":"ETHUSDT","GC=F":"PAXGUSDT"};
-const BR={"1G":["5m",288],"5G":["15m",480],"1Ay":["1d",30],"3Ay":["1d",90],"1Yıl":["1d",365],"5Yıl":["1w",260]};
-const klines=(pair,i,l)=>anyOf(BINH.map(h=>tfetch(`${h}/api/v3/klines?symbol=${pair}&interval=${i}&limit=${l}`).then(a=>{if(!Array.isArray(a)||!a.length)throw 0;return a})));
-async function binAlt(sym,pair,cg){
- try{
-  const a=await klines(pair,"1d",40);
-  return mk(sym,a.map(k=>+k[4]),a.map(k=>k[0]),"Binance","USD");
- }catch(e){
-  const j=await tfetch(`https://api.coingecko.com/api/v3/coins/${cg}/market_chart?vs_currency=usd&days=40&interval=daily`);
-  return mk(sym,j.prices.map(x=>x[1]),j.prices.map(x=>x[0]),"CoinGecko","USD");
- }
-}
+const RANGES={"1G":["1d","5m"],"5G":["5d","15m"],"1Ay":["1mo","1d"],"3Ay":["3mo","1d"],"1Yıl":["1y","1d"],"5Yıl":["5y","1wk"]};
+const BIN={"BTC-USD":"BTCUSDT","ETH-USD":"ETHUSDT"};
 const ALT={
- "USDTRY=X":()=>fxAlt("USDTRY=X"),"EURTRY=X":()=>fxAlt("EURTRY=X"),"GBPTRY=X":()=>fxAlt("GBPTRY=X"),"EURUSD=X":()=>fxAlt("EURUSD=X"),
- "GC=F":async()=>{try{return await binAlt("GC=F","PAXGUSDT","pax-gold")}catch(e){return metalAlt("GC=F","XAU")}},
- "SI=F":()=>metalAlt("SI=F","XAG"),
- "BTC-USD":()=>binAlt("BTC-USD","BTCUSDT","bitcoin"),"ETH-USD":()=>binAlt("ETH-USD","ETHUSDT","ethereum")
-};
-const FXD={"1G":45,"5G":45,"1Ay":45,"3Ay":95,"1Yıl":370,"5Yıl":1830};
-async function altChart(sym){
- if(BIN[sym]){
-  const [i,l]=BR[rk],a=await klines(BIN[sym],i,l);
-  const T=a.map(k=>k[0]),C=a.map(k=>+k[4]),H=a.map(k=>+k[2]),L=a.map(k=>+k[3]);
-  const ppd=i=="5m"?288:i=="15m"?96:1,dh=H.slice(-ppd),dl=L.slice(-ppd);
-  const prev=i=="1d"&&C.length>1?C.at(-2):C[0];
-  return{T,C,p:C.at(-1),prev,src:sym=="GC=F"?"Kaynak: Binance PAXG (altına endeksli token, spot ons fiyatından küçük sapma olabilir)":"Kaynak: Binance",
-   m:{currency:"USD",shortName:sym,regularMarketTime:T.at(-1)/1000,regularMarketDayHigh:Math.max(...dh),regularMarketDayLow:Math.min(...dl),
-   fiftyTwoWeekHigh:l>=365?Math.max(...H):null,fiftyTwoWeekLow:l>=365?Math.min(...L):null}};
- }
- if(FXS.includes(sym)){
-  const {C,T}=fxSeries(sym,await fxData(FXD[rk]));
-  if(!C.length)throw 0;
-  return{T,C,p:C.at(-1),prev:C.length>1?C.at(-2):null,src:"Kaynak: ECB günlük referans kuru (gün içi değişim yok)",
-   m:{currency:"",shortName:sym,regularMarketTime:T.at(-1)/1000,fiftyTwoWeekHigh:FXD[rk]>=370?Math.max(...C):null,fiftyTwoWeekLow:FXD[rk]>=370?Math.min(...C):null}};
- }
- throw 0;
+"USDTRY=X":{type:"fx",base:"USD",quote:"TRY"},
+"EURTRY=X":{type:"fx",base:"EUR",quote:"TRY"},
+"GBPTRY=X":{type:"fx",base:"GBP",quote:"TRY"},
+"EURUSD=X":{type:"fx",base:"EUR",quote:"USD"},
+"BTC-USD":{type:"bin",pair:"BTCUSDT"},
+"ETH-USD":{type:"bin",pair:"ETHUSDT"},
+"GC=F":{type:"gold",code:"XAU"},
+"SI=F":{type:"gold",code:"XAG"}};
+let Q={},fresh={},rk="3Ay",cur=null,chart=null,newsLoaded=false;
+
+const PROX=[
+u=>u,
+u=>"https://corsproxy.io/?"+encodeURIComponent(u),
+u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u)
+];
+function fetchT(url,ms=9000,type="json"){
+const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+return fetch(url,{signal:c.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return type==="json"?r.json():r.text()}).finally(()=>clearTimeout(t));
+}
+async function anyOf(list){return new Promise((resolve,reject)=>{let left=list.length;if(!left)return reject(Error("empty"));list.forEach(p=>Promise.resolve(p).then(resolve,()=>{if(--left===0)reject(Error("all failed"))}))})}
+
+async function yahooChart(sym,range="1mo",interval="1d"){
+const u=h=>`https://${h}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${interval}&events=history`;
+const jobs=[];
+for(const h of ["query1","query2"])for(const p of PROX)jobs.push(fetchT(p(u(h))));
+const j=await anyOf(jobs),r=j?.chart?.result?.[0];
+if(!r)throw Error("Yahoo veri yok");
+const q=r.indicators?.quote?.[0]||{},T=[],C=[],H=[],L=[],V=[];
+(r.timestamp||[]).forEach((t,i)=>{if(q.close?.[i]!=null){T.push(t*1000);C.push(+q.close[i]);H.push(q.high?.[i]!=null?+q.high[i]:+q.close[i]);L.push(q.low?.[i]!=null?+q.low[i]:+q.close[i]);V.push(q.volume?.[i]!=null?+q.volume[i]:null)}});
+if(!C.length)throw Error("fiyat yok");
+const m=r.meta||{},p=m.regularMarketPrice??C.at(-1);
+let prev=m.previousClose??m.chartPreviousClose??(C.length>1?C.at(-2):null);
+return {sym,T,C,H,L,V,p:+p,prev:+prev,m,src:"Yahoo Finance"};
 }
 
-function setQ(o){fresh[o.sym]=1;Q[o.sym]=o;try{localStorage.setItem("q_"+o.sym,JSON.stringify(o))}catch(e){}renderCards()}
-function quote(sym){
- let yOK=false;
- const y=chartRaw(sym,"1mo","1d").then(d=>{const x=parse(d,false);yOK=true;
-  setQ({sym,p:x.p,prev:x.prev,C:x.C,T:x.T,cur:x.m.currency,name:x.m.shortName||sym,time:x.m.regularMarketTime,ok:1,src:"Yahoo"})});
- const a=ALT[sym]?ALT[sym]().then(o=>{if(!yOK)setQ(o)}):Promise.reject();
- return Promise.allSettled([y,a]).then(()=>{
-  if(!fresh[sym]){
-   let c=null;try{c=JSON.parse(localStorage.getItem("q_"+sym))}catch(e){}
-   Q[sym]=c?{...c,stale:1}:{sym,err:1};renderCards();
-  }
- });
+async function fxSeries(base,quote,days=180){
+const end=new Date(),start=new Date(Date.now()-days*864e5);
+const s=start.toISOString().slice(0,10),e=end.toISOString().slice(0,10);
+const urls=[
+`https://api.frankfurter.app/${s}..${e}?from=${base}&to=${quote}`,
+`https://api.frankfurter.dev/v1/${s}..${e}?base=${base}&symbols=${quote}`];
+const j=await anyOf(urls.map(u=>fetchT(u)));
+const T=[],C=[];
+Object.keys(j.rates||{}).sort().forEach(d=>{const v=j.rates[d]?.[quote];if(v!=null){T.push(Date.parse(d));C.push(+v)}});
+if(!C.length)throw Error("FX yok");
+return {T,C,p:C.at(-1),prev:C.at(-2)??null,m:{currency:quote,shortName:`${base}/${quote}`,regularMarketTime:T.at(-1)/1000},src:"Frankfurter"};
 }
+
+async function gold(code){
+const j=await fetchT(`https://api.gold-api.com/price/${code}`);
+const p=+(j.price??j.value);
+if(!isFinite(p))throw Error("Metal fiyatı yok");
+let hist={};try{hist=JSON.parse(localStorage.getItem("metal_"+code)||"{}")}catch{}
+const key=new Date().toISOString().slice(0,10);hist[key]=p;
+const keys=Object.keys(hist).sort().slice(-120),T=keys.map(x=>Date.parse(x)),C=keys.map(x=>+hist[x]);
+try{localStorage.setItem("metal_"+code,JSON.stringify(Object.fromEntries(keys.map((x,i)=>[x,C[i]]))))}catch{}
+return {T,C,p,prev:C.length>1?C.at(-2):null,m:{currency:"USD",shortName:code,regularMarketTime:Date.now()/1000},src:"GoldAPI"};
+}
+
+async function binance(pair){
+const url=`https://api.binance.com/api/v3/klines?symbol=${pair}&interval=1d&limit=120`;
+const a=await anyOf([url,"https://data-api.binance.vision/api/v3/klines?symbol="+pair+"&interval=1d&limit=120"].map(fetchT));
+if(!Array.isArray(a)||!a.length)throw Error("Binance yok");
+const T=a.map(k=>+k[0]),C=a.map(k=>+k[4]),H=a.map(k=>+k[2]),L=a.map(k=>+k[3]),V=a.map(k=>+k[5]);
+return {T,C,H,L,V,p:C.at(-1),prev:C.at(-2),m:{currency:"USD",shortName:pair,regularMarketTime:T.at(-1)/1000,fiftyTwoWeekHigh:Math.max(...H),fiftyTwoWeekLow:Math.min(...L)},src:"Binance"};
+}
+
+async function fallback(sym){
+const a=ALT[sym];
+if(!a)throw Error("fallback yok");
+if(a.type==="fx")return fxSeries(a.base,a.quote,190);
+if(a.type==="gold")return gold(a.code);
+if(a.type==="bin")return binance(a.pair);
+}
+
+async function loadOne(sym){
+try{const x=await yahooChart(sym,"1mo","1d");Q[sym]={...x,ok:1};fresh[sym]=1;return}
+catch(e){}
+try{const x=await fallback(sym);Q[sym]={...x,sym,ok:1};fresh[sym]=1;return}
+catch(e){}
+let old=null;try{old=JSON.parse(localStorage.getItem("q_"+sym)||"null")}catch{}
+Q[sym]=old?{...old,stale:1}:{sym,err:1};
+}
+function saveQ(sym){try{localStorage.setItem("q_"+sym,JSON.stringify(Q[sym]))}catch{}}
 function gram(){
- const g=Q["GC=F"],u=Q["USDTRY=X"];
- if(!g||!u||g.err||u.err)return{sym:"GRAM",err:1};
- const k=31.1035,n=Math.min(g.C.length,u.C.length),C=[];
- for(let i=n;i>=1;i--)C.push(g.C[g.C.length-i]*u.C[u.C.length-i]/k);
- return{sym:"GRAM",p:g.p*u.p/k,prev:(g.prev&&u.prev)?g.prev*u.prev/k:null,C,cur:"TRY",time:g.time,ok:1,stale:g.stale||u.stale};
+const g=Q["GC=F"],u=Q["USDTRY=X"];
+if(!g?.C?.length||!u?.C?.length)return{sym:"GRAM",err:1};
+const gp=g.p,up=u.p,p=gp*up/31.1035,n=Math.min(g.C.length,u.C.length),C=[];
+for(let i=0;i<n;i++)C.push(g.C[g.C.length-n+i]*u.C[u.C.length-n+i]/31.1035);
+return{sym:"GRAM",p,prev:g.prev!=null&&u.prev!=null?g.prev*u.prev/31.1035:null,C,T:C.map((_,i)=>Math.max(g.T[g.T.length-n+i]||0,u.T[u.T.length-n+i]||0)),cur:"TRY",time:g.m?.regularMarketTime,ok:1,stale:g.stale||u.stale,src:"Hesaplama"};
 }
-function spark(C,up){
- const a=(C||[]).slice(-30);if(a.length<2)return"";
- const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;
- const pts=a.map((v,i)=>`${(i/(a.length-1)*100).toFixed(1)},${(36-(v-mn)/r*32).toFixed(1)}`).join(" ");
- return`<svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${up?"#22c55e":"#ef4444"}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+function change(o){return o?.prev&&o?.p!=null?{v:o.p-o.prev,p:(o.p-o.prev)/o.prev*100}:null}
+function spark(C,up){const a=(C||[]).slice(-35);if(a.length<2)return"";const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1,pts=a.map((v,i)=>`${i/(a.length-1)*100},${36-(v-mn)/r*32}`).join(" ");return`<svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${up?"#22c55e":"#ef4444"}" stroke-width="2"/></svg>`}
+function cardHTML(s,n,ic){
+const o=s==="GRAM"?gram():Q[s];if(!o)return'<div class="sk"></div>';
+if(o.err)return`<div class="glass card"><div class="n">${ic} ${n}</div><div class="p" style="font-size:14px;color:var(--mut)">Veri yok</div></div>`;
+const c=change(o),up=c?c.v>=0:true,d=o.p<10?4:2;
+return`<div class="glass card ${cur===s?"sel":""}" onclick="openSym('${s}')"><div class="n">${ic} ${n}${o.stale?" • eski":""}</div><div class="p">${f(o.p,d)}</div><div class="c ${c?(up?"up":"dn"):""}">${c?(up?"▲ ":"▼ ")+f(Math.abs(c.p))+"%":"—"}</div>${spark(o.C,up)}</div>`;
 }
-function chg(o){if(o.prev==null||!o.prev)return null;return{ch:o.p-o.prev,pc:(o.p-o.prev)/o.prev*100}}
-function cardHTML(s,name,ic){
- const o=s=="GRAM"?gram():Q[s];
- if(!o)return`<div class="sk"></div>`;
- if(o.err)return`<div class="glass card" onclick="openSym('${s}')"><div class="n">${ic} ${name}</div><div class="p" style="font-size:14px;color:var(--mut)">Veri yok</div><div class="n">Kaynağa ulaşılamadı</div></div>`;
- const c=chg(o),up=c?c.ch>=0:true,d=o.p>=10?2:4;
- return`<div class="glass card ${cur==s?"sel":""}" onclick="openSym('${s}')"><div class="n">${ic} ${name}${o.stale?" • eski":""}</div><div class="p">${f(o.p,d)}</div><div class="c ${c?(up?"up":"dn"):""}">${c?(up?"▲":"▼")+" "+f(Math.abs(c.pc))+"%":"—"}</div>${spark(o.C,up)}</div>`;
-}
-function renderCards(){
- for(const g in GROUPS)$(g).innerHTML=GROUPS[g].map(x=>cardHTML(...x)).join("");
- const tk=ALL.map(([s,n])=>{const o=s=="GRAM"?gram():Q[s];if(!o||o.err)return"";const c=chg(o);return`<span>${n} <b>${f(o.p)}</b> ${c?`<b class="${c.pc>=0?"up":"dn"}">${c.pc>=0?"▲":"▼"}${f(Math.abs(c.pc))}%</b>`:""}</span>`}).join("");
- if(tk)$("tick").innerHTML=tk+tk;
+function render(){
+for(const k in GROUPS)$(k).innerHTML=GROUPS[k].map(x=>cardHTML(...x)).join("");
+const items=ALL.map(([s,n])=>{const o=s==="GRAM"?gram():Q[s],c=change(o);return o&&!o.err?`<span>${n} <b>${f(o.p)}</b> ${c?`<b class="${c.p>=0?"up":"dn"}">${c.p>=0?"▲":"▼"}${f(Math.abs(c.p))}%</b>`:""}</span>`:""}).filter(Boolean);
+$("tick").innerHTML=items.length?items.join("")+items.join(""):"Veriler yükleniyor…";
 }
 async function loadMarkets(){
- $("rf").classList.add("sp");$("st").textContent="Piyasa verileri alınıyor…";$("dot").className="dot";
- fresh={};for(const k in FXC)delete FXC[k];
- for(const [s] of ALL){if(s!="GRAM"&&!Q[s]){try{const c=JSON.parse(localStorage.getItem("q_"+s));if(c)Q[s]={...c,stale:1}}catch(e){}}}
- renderCards();
- const syms=ALL.map(x=>x[0]).filter(s=>s!="GRAM");
- await Promise.all(syms.map(quote));
- renderCards();
- const ok=syms.filter(s=>fresh[s]).length,src=[...new Set(syms.filter(s=>fresh[s]).map(s=>Q[s].src))].join(", ");
- $("dot").className="dot "+(ok>0?"ok":"bad");
- $("st").textContent=ok>0?`${ok}/${syms.length} güncel • ${src} • ${new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}`:"İnternet veya kaynaklara erişim sorunu. Önbellek gösteriliyor, 🔄 ile tekrar dene.";
- $("rf").classList.remove("sp");
+$("rf").classList.add("sp");$("st").textContent="Piyasa verileri alınıyor…";$("dot").className="dot";fresh={};
+for(const [s] of ALL){if(s!=="GRAM"&&!Q[s]){try{const x=JSON.parse(localStorage.getItem("q_"+s)||"null");if(x)Q[s]={...x,stale:1}}catch{}}}
+render();
+const syms=ALL.map(x=>x[0]).filter(s=>s!=="GRAM");
+await Promise.all(syms.map(async s=>{await loadOne(s);saveQ(s);render()}));
+const ok=syms.filter(s=>fresh[s]).length;
+$("dot").className="dot "+(ok?"ok":"bad");
+$("st").textContent=ok?`${ok}/${syms.length} güncel • ${new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}`:"Kaynaklara ulaşılamadı; önbellek gösteriliyor.";
+$("rf").classList.remove("sp");
 }
 
 const sma=(a,n)=>a.map((_,i)=>i<n-1?null:a.slice(i-n+1,i+1).reduce((x,y)=>x+y,0)/n);
-function ema(a,n){const k=2/(n+1);let e=a[0];return a.map((v,i)=>i?(e=v*k+e*(1-k)):e)}
-function rsi(a,n=14){if(a.length<=n)return null;let g=0,l=0;
- for(let i=1;i<=n;i++){const d=a[i]-a[i-1];d>=0?g+=d:l-=d}g/=n;l/=n;
- for(let i=n+1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}
- return l==0?100:100-100/(1+g/l)}
+function ema(a,n){if(!a.length)return[];const k=2/(n+1);let e=a[0];return a.map((v,i)=>i?(e=v*k+e*(1-k)):e)}
+function rsi(a,n=14){if(a.length<=n)return null;let g=0,l=0;for(let i=1;i<=n;i++){let d=a[i]-a[i-1];if(d>=0)g+=d;else l-=d}g/=n;l/=n;for(let i=n+1;i<a.length;i++){let d=a[i]-a[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l===0?100:100-100/(1+g/l)}
 function macd(a){const x=ema(a,12),y=ema(a,26),m=x.map((v,i)=>v-y[i]),s=ema(m,9);return{m:m.at(-1),s:s.at(-1)}}
+function boll(a,n=20){if(a.length<n)return null;const z=a.slice(-n),m=z.reduce((x,y)=>x+y,0)/n,sd=Math.sqrt(z.reduce((x,y)=>x+(y-m)**2,0)/n);return{mid:m,up:m+2*sd,lo:m-2*sd}}
 function analyze(c){
- const last=c.at(-1),out=[];let sc=0;
- const s20=c.length>=20?sma(c,20).at(-1):null,s50=c.length>=50?sma(c,50).at(-1):null,r=rsi(c);
- if(r!=null){const t=r<30?["Aşırı satım","up",1]:r>70?["Aşırı alım","dn",-1]:["Nötr","",0];sc+=t[2];out.push(["RSI (14)",f(r,1)+" • "+t[0],t[1]])}
- if(c.length>26){const M=macd(c),t=M.m>M.s?["Al","up",1]:["Sat","dn",-1];sc+=t[2];out.push(["MACD",f(M.m,3)+" • "+t[0],t[1]])}
- if(s20){const t=last>s20?["Üstünde","up",1]:["Altında","dn",-1];sc+=t[2];out.push(["SMA 20",f(s20)+" • "+t[0],t[1]])}
- if(s50){const t=last>s50?["Üstünde","up",1]:["Altında","dn",-1];sc+=t[2];out.push(["SMA 50",f(s50)+" • "+t[0],t[1]])}
- if(s20&&s50){const t=s20>s50?["Yükseliş","up",1]:["Düşüş","dn",-1];sc+=t[2];out.push(["Trend (20/50)",t[0],t[1]])}
- return{out,sc,n:out.length}
+let sc=0,out=[];const last=c.at(-1),s20=c.length>=20?sma(c,20).at(-1):null,s50=c.length>=50?sma(c,50).at(-1):null,r=rsi(c);
+if(r!=null){const t=r<30?["Aşırı satım","up",1]:r>70?["Aşırı alım","dn",-1]:["Nötr","",0];sc+=t[2];out.push(["RSI 14",f(r,1)+" • "+t[0],t[1]])}
+if(c.length>26){const M=macd(c),t=M.m>M.s?["Al","up",1]:["Sat","dn",-1];sc+=t[2];out.push(["MACD",f(M.m,3)+" • "+t[0],t[1]])}
+if(s20){const t=last>s20?["Üstünde","up",1]:["Altında","dn",-1];sc+=t[2];out.push(["SMA 20",f(s20)+" • "+t[0],t[1]])}
+if(s50){const t=last>s50?["Üstünde","up",1]:["Altında","dn",-1];sc+=t[2];out.push(["SMA 50",f(s50)+" • "+t[0],t[1]])}
+if(s20&&s50){const t=s20>s50?["Yükseliş","up",1]:["Düşüş","dn",-1];sc+=t[2];out.push(["Trend 20/50",t[0],t[1]])}
+const b=boll(c);if(b){const t=last>b.up?["Üst bant","dn",-1]:last<b.lo?["Alt bant","up",1]:["Bant içinde","",0];sc+=t[2];out.push(["Bollinger",t[0],t[1]])}
+return{out,sc,n:out.length};
 }
-
-let newsLoaded=false;
-function show(id){
- document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==id));
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==id));
- window.scrollTo({top:0,behavior:"smooth"});
- if(id=="t-news"&&!newsLoaded)loadNews();
-}
+function show(id){document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));scrollTo({top:0,behavior:"smooth"});if(id==="t-news"&&!newsLoaded)loadNews()}
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
-function openSym(s){show("t-ana");loadDetail(s=="GRAM"?"GC=F":s)}
-function go(){const v=$("q").value.trim().toUpperCase();if(v)loadDetail(v)}
-$("goBtn").onclick=go;$("q").addEventListener("keydown",e=>{if(e.key=="Enter")go()});
+function openSym(s){show("t-ana");loadDetail(s==="GRAM"?"GC=F":s)}
+$("goBtn").onclick=()=>{const v=$("q").value.trim().toUpperCase();if(v)loadDetail(v)};$("q").onkeydown=e=>{if(e.key==="Enter")$("goBtn").click()};
 
 async function loadDetail(sym){
- cur=sym;renderCards();
- $("det").innerHTML='<div class="sk" style="height:180px;margin-bottom:12px"></div><div class="sk" style="height:300px"></div>';
- let d,note="",srcNote="";
- const intraR=rk=="1G"||rk=="5G";
- try{const [r,i]=RG[rk];d=parse(await chartRaw(sym,r,i),intraR)}
- catch(e){
-  try{d=await altChart(sym);srcNote=d.src}
-  catch(e2){
-   const o=Q[sym];
-   if(o&&o.p!=null){
-    const C=o.C&&o.C.length?o.C:[o.p];
-    d={T:o.T&&o.T.length==C.length?o.T:C.map((_,i)=>Date.now()-(C.length-i)*864e5),C,p:o.p,prev:o.prev,m:{currency:o.cur,shortName:o.name,regularMarketTime:o.time}};
-    note="⚠️ Canlı grafik kaynağına ulaşılamadı; eldeki son veriler gösteriliyor.";
-   }else{
-    $("det").innerHTML=`<div class="glass err">⚠️ ${esc(sym)} için veri alınamadı.<br>BIST için sonuna .IS ekle (THYAO.IS). Bağlantını kontrol edip tekrar dene.<br><br><button class="btn" onclick="loadDetail('${esc(sym)}')">Tekrar dene</button></div>`;return;
-   }
-  }
- }
- const A=analyze(d.C),m=d.m,dec=d.p<10?4:2;
- const c=chg({p:d.p,prev:d.prev}),cls=c&&c.ch<0?"dn":"up";
- const ratio=A.n?A.sc/A.n:0;
- const lbl=ratio>=.6?"GÜÇLÜ AL":ratio>=.2?"AL":ratio>-.2?"NÖTR":ratio>-.6?"SAT":"GÜÇLÜ SAT";
- const col=ratio>=.2?"#22c55e":ratio>-.2?"#f59e0b":"#ef4444";
- const dt=m.regularMarketTime?new Date(m.regularMarketTime*1000).toLocaleString("tr-TR"):"-";
- $("det").innerHTML=`
- <div class="glass hero"><div class="name">${esc(m.longName||m.shortName||sym)} • ${esc(m.fullExchangeName||m.exchangeName||sym)}</div>
-  <div class="price">${f(d.p,dec)} <small style="font-size:15px;color:var(--mut)">${esc(m.currency||"")}</small></div>
-  <div class="${cls}" style="font-weight:700">${c?(c.ch>=0?"▲ ":"▼ ")+f(Math.abs(c.ch),dec)+" ("+f(Math.abs(c.pc))+"%)":"—"}</div>
-  <div class="name" style="margin-top:6px">Son veri: ${dt}</div>${srcNote?`<div class="name" style="margin-top:4px;color:#fbbf24">${esc(srcNote)}</div>`:""}</div>
- <div class="stats">
-  <div class="glass stat"><small>Gün Yüksek</small><b>${f(m.regularMarketDayHigh,dec)}</b></div>
-  <div class="glass stat"><small>Gün Düşük</small><b>${f(m.regularMarketDayLow,dec)}</b></div>
-  <div class="glass stat"><small>52H Yüksek</small><b>${f(m.fiftyTwoWeekHigh,dec)}</b></div>
-  <div class="glass stat"><small>52H Düşük</small><b>${f(m.fiftyTwoWeekLow,dec)}</b></div></div>
- <div class="glass chartbox">${note?`<div class="note">${note}</div>`:`<div class="ranges">${Object.keys(RG).map(k=>`<button class="${k==rk?"on":""}" onclick="rk='${k}';loadDetail(cur)">${k}</button>`).join("")}</div>`}<div class="cwrap"><canvas id="ch"></canvas></div></div>
- <div class="glass sig"><h3>🧠 Teknik Analiz</h3>
-  <div class="verdict"><div class="gauge" style="background:conic-gradient(${col} ${(ratio+1)*50}%,rgba(255,255,255,.08) 0)"><span style="color:${col}">${lbl}</span></div>
-  <div style="font-size:13px;color:var(--mut)">${A.n} göstergenin ortalamasına göre genel sinyal.</div></div>
-  ${A.out.map(o=>`<div class="row"><span>${o[0]}</span><span class="tag ${o[2]}">${o[1]}</span></div>`).join("")||'<div class="row">Yeterli veri yok (grafik aralığını uzat)</div>'}</div>`;
- draw(d.T,d.C,cls,intraR);
+cur=sym;render();$("det").innerHTML='<div class="sk" style="height:180px;margin-bottom:12px"></div><div class="sk" style="height:300px"></div>';
+let d,note="";
+try{d=await yahooChart(sym,RANGES[rk][0],RANGES[rk][1])}
+catch{try{d=await fallback(sym)}catch{const o=Q[sym];if(o?.C?.length)d=o,note="⚠️ Canlı grafik kaynağına ulaşılamadı; eldeki son veri gösteriliyor.";else{$("det").innerHTML=`<div class="glass err">⚠️ ${esc(sym)} için veri alınamadı.<br>BIST sembolü için THYAO.IS gibi .IS kullan.<br><br><button class="btn" onclick="loadDetail('${esc(sym)}')">Tekrar dene</button></div>`;return}}}
+const A=analyze(d.C||[]),m=d.m||{},c=change(d),ratio=A.n?A.sc/A.n:0,lbl=ratio>=.6?"GÜÇLÜ AL":ratio>=.2?"AL":ratio>-.2?"NÖTR":ratio>-.6?"SAT":"GÜÇLÜ SAT",col=ratio>=.2?"#22c55e":ratio>-.2?"#f59e0b":"#ef4444",dec=d.p<10?4:2;
+const dt=m.regularMarketTime?new Date(m.regularMarketTime*1000).toLocaleString("tr-TR"):"-";
+$("det").innerHTML=`
+<div class="glass hero"><div class="name">${esc(m.longName||m.shortName||sym)} • ${esc(m.fullExchangeName||m.exchangeName||sym)}</div>
+<div class="price">${f(d.p,dec)} <small style="font-size:15px;color:var(--mut)">${esc(m.currency||"")}</small></div>
+<div class="${c&&c.v<0?"dn":"up"}" style="font-weight:700">${c?(c.v>=0?"▲ ":"▼ ")+f(Math.abs(c.v),dec)+" ("+f(Math.abs(c.p))+"%)":"—"}</div>
+<div class="name" style="margin-top:6px">Son veri: ${dt} • ${esc(d.src||"")}</div>${note?`<div class="note">${note}</div>`:""}</div>
+<div class="stats"><div class="glass stat"><small>Gün Yüksek</small><b>${f(m.regularMarketDayHigh,dec)}</b></div><div class="glass stat"><small>Gün Düşük</small><b>${f(m.regularMarketDayLow,dec)}</b></div><div class="glass stat"><small>52H Yüksek</small><b>${f(m.fiftyTwoWeekHigh,dec)}</b></div><div class="glass stat"><small>52H Düşük</small><b>${f(m.fiftyTwoWeekLow,dec)}</b></div></div>
+<div class="glass chartbox"><div class="ranges">${Object.keys(RANGES).map(k=>`<button class="${k===rk?"on":""}" onclick="rk='${k}';loadDetail(cur)">${k}</button>`).join("")}</div><div class="cwrap"><canvas id="ch"></canvas></div></div>
+<div class="glass sig"><h3>🧠 Teknik Analiz</h3><div class="verdict"><div class="gauge" style="background:conic-gradient(${col} ${(ratio+1)*50}%,rgba(255,255,255,.08) 0)"><span style="color:${col}">${lbl}</span></div><div style="font-size:13px;color:var(--mut)">${A.n} göstergenin ortalamasına göre genel sinyal.</div></div>${A.out.map(o=>`<div class="row"><span>${o[0]}</span><span class="tag ${o[2]}">${o[1]}</span></div>`).join("")||'<div class="row">Yeterli veri yok.</div>'}</div>`;
+draw(d.T,d.C,c&&c.v<0?"dn":"up");
 }
-function draw(T,C,cls,intra){
- if(typeof Chart=="undefined")return;
- const ctx=$("ch").getContext("2d"),color=cls=="up"?"#22c55e":"#ef4444";
- const g=ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,color+"66");g.addColorStop(1,color+"00");
- if(chart)chart.destroy();
- chart=new Chart(ctx,{type:"line",data:{labels:T.map(t=>new Date(t).toLocaleString("tr-TR",intra?{day:"2-digit",hour:"2-digit",minute:"2-digit"}:{day:"2-digit",month:"short"})),
-  datasets:[{data:C,borderColor:color,backgroundColor:g,fill:true,tension:.25,pointRadius:C.length<3?4:0,borderWidth:2},
-  {data:sma(C,20),borderColor:"#f59e0b",borderWidth:1,pointRadius:0,borderDash:[4,3]}]},
-  options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:"index"},plugins:{legend:{display:false}},
-  scales:{x:{ticks:{color:"#8b94a8",maxTicksLimit:5},grid:{display:false}},y:{position:"right",ticks:{color:"#8b94a8"},grid:{color:"rgba(255,255,255,.05)"}}}}});
+function draw(T,C,cls){
+if(typeof Chart==="undefined")return;const ctx=$("ch").getContext("2d"),color=cls==="up"?"#22c55e":"#ef4444",g=ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,color+"66");g.addColorStop(1,color+"00");if(chart)chart.destroy();
+chart=new Chart(ctx,{type:"line",data:{labels:T.map(t=>new Date(t).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})),datasets:[{data:C,borderColor:color,backgroundColor:g,fill:true,tension:.25,pointRadius:C.length<3?4:0,borderWidth:2},{data:sma(C,20),borderColor:"#f59e0b",borderWidth:1,pointRadius:0,borderDash:[4,3]}]},options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:"index"},plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#8b94a8",maxTicksLimit:6},grid:{display:false}},y:{position:"right",ticks:{color:"#8b94a8"},grid:{color:"rgba(255,255,255,.05)"}}}}});
 }
 
-const FEEDS=[["https://feeds.bloomberg.com/markets/news.rss","Piyasalar"],["https://feeds.bloomberg.com/economics/news.rss","Ekonomi"]];
-function parseRSS(xml,tag){
- const doc=new DOMParser().parseFromString(xml,"text/xml");
- return[...doc.querySelectorAll("item")].map(it=>({
-  title:it.querySelector("title")?.textContent||"",link:it.querySelector("link")?.textContent||"",
-  desc:(it.querySelector("description")?.textContent||"").replace(/<[^>]+>/g,"").trim(),
-  date:new Date(it.querySelector("pubDate")?.textContent||Date.now()),tag}));
-}
-async function feed(u,tag){
- try{
-  const x=await anyOf(PROX.map(p=>tfetch(p(u),9000,"text").then(t=>{if(!t.includes("<item"))throw 0;return t})));
-  const r=parseRSS(x,tag);if(r.length)return r;throw 0;
- }catch(e){
-  const j=await tfetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(u),9000);
-  return(j.items||[]).map(i=>({title:i.title,link:i.link,desc:(i.description||"").replace(/<[^>]+>/g,"").trim(),date:new Date(i.pubDate.replace(" ","T")+"Z"),tag}));
- }
-}
-async function trText(t){
- if(!t)return"";
- try{const j=await tfetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q="+encodeURIComponent(t),8000);return j[0].map(x=>x[0]).join("")}
- catch(e){const j=await tfetch("https://api.mymemory.translated.net/get?langpair=en|tr&q="+encodeURIComponent(t.slice(0,450)),8000);return j.responseData.translatedText}
-}
-function getTC(){try{return JSON.parse(localStorage.getItem("trc")||"{}")}catch(e){return{}}}
-async function translateAll(items){
- let i=0;const cache=getTC();let done=0;
- $("trs").textContent="• Türkçeye çevriliyor…";
- const work=async()=>{while(i<items.length){const k=i++,it=items[k];let r=cache[it.link];
-  if(!r){try{const [a,b]=await Promise.all([trText(it.title),trText(it.desc.slice(0,200))]);r={t:a,d:b};cache[it.link]=r}catch(e){continue}}
-  done++;const te=$("nt"+k),de=$("nd"+k);if(te&&r.t)te.textContent=r.t;if(de&&r.d)de.textContent=r.d;}};
- await Promise.all([work(),work(),work(),work()]);
- const ks=Object.keys(cache);if(ks.length>200)ks.slice(0,ks.length-200).forEach(x=>delete cache[x]);
- try{localStorage.setItem("trc",JSON.stringify(cache))}catch(e){}
- $("trs").textContent=done?"• Türkçe":"• çeviri yapılamadı (İngilizce)";
-}
+const FEEDS=[
+["https://feeds.bloomberg.com/markets/news.rss","Piyasalar"],
+["https://feeds.bloomberg.com/economics/news.rss","Ekonomi"],
+["https://www.investing.com/rss/news_25.rss","Piyasa"]];
+
+function parseRSS(xml,tag){const doc=new DOMParser().parseFromString(xml,"text/xml");return[...doc.querySelectorAll("item")].map(it=>({title:it.querySelector("title")?.textContent||"",link:it.querySelector("link")?.textContent||"",desc:(it.querySelector("description")?.textContent||"").replace(/<[^>]+>/g,"").trim(),date:new Date(it.querySelector("pubDate")?.textContent||Date.now()),tag}))}
+async function feed(url,tag){try{const x=await anyOf(PROX.map(p=>fetchT(p(url),9000,"text").then(t=>{if(!t.includes("<item"))throw 0;return t})));return parseRSS(x,tag)}catch{const j=await fetchT("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url),9000);return(j.items||[]).map(i=>({title:i.title,link:i.link,desc:(i.description||"").replace(/<[^>]+>/g,"").trim(),date:new Date(i.pubDate),tag}))}}
+async function trText(t){if(!t)return"";try{const j=await fetchT("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q="+encodeURIComponent(t),8000);return(j[0]||[]).map(x=>x[0]).join("")}catch{return t}}
 async function loadNews(){
- $("news").innerHTML='<div class="sk" style="height:200px"></div>';
- const res=await Promise.allSettled(FEEDS.map(([u,t])=>feed(u,t)));
- let items=res.filter(r=>r.status=="fulfilled").flatMap(r=>r.value);
- if(items.length){try{localStorage.setItem("news",JSON.stringify(items))}catch(e){}}
- else{try{items=JSON.parse(localStorage.getItem("news")||"[]").map(i=>({...i,date:new Date(i.date)}))}catch(e){}}
- if(!items.length){$("news").innerHTML='<div class="err">Haberler alınamadı. 🔄 ile tekrar dene.</div>';return}
- newsLoaded=true;
- items.sort((a,b)=>b.date-a.date);
- const seen=new Set();items=items.filter(i=>i.link&&!seen.has(i.link)&&seen.add(i.link)).slice(0,30);
- const tc=getTC();
- $("news").innerHTML=items.map((i,k)=>{const c=tc[i.link];const ds=c?c.d:i.desc.slice(0,200);
-  return`<a href="${esc(i.link)}" target="_blank" rel="noopener"><div class="t" id="nt${k}">${esc(c?c.t:i.title)}</div><div class="d" id="nd${k}">${esc(ds)}</div><div class="m"><span class="pill">${esc(i.tag)}</span><span>Bloomberg</span><span>${i.date.toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</span></div></a>`}).join("");
- translateAll(items);
+$("news").innerHTML='<div class="sk" style="height:200px"></div>';
+const rs=await Promise.allSettled(FEEDS.map(x=>feed(x[0],x[1])));let items=rs.filter(x=>x.status==="fulfilled").flatMap(x=>x.value);
+items.sort((a,b)=>b.date-a.date);const seen=new Set();items=items.filter(x=>x.link&&!seen.has(x.link)&&seen.add(x.link)).slice(0,25);
+if(!items.length){$("news").innerHTML='<div class="err">Haberler alınamadı. 🔄 ile tekrar dene.</div>';return}
+newsLoaded=true;$("news").innerHTML=items.map((i,k)=>`<a href="${esc(i.link)}" target="_blank" rel="noopener"><div class="t" id="nt${k}">${esc(i.title)}</div><div class="d" id="nd${k}">${esc(i.desc.slice(0,220))}</div><div class="m"><span class="pill">${esc(i.tag)}</span><span>${i.date.toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</span></div></a>`).join("");
+$("trs").textContent="• çevriliyor…";
+let i=0;const work=async()=>{while(i<items.length){const k=i++,x=items[k];try{const t=await trText(x.title),d=await trText(x.desc.slice(0,220));if(t)$("nt"+k).textContent=t;if(d)$("nd"+k).textContent=d}catch{}}};await Promise.all([work(),work(),work()]);$("trs").textContent="• Türkçe";
 }
 
-let dp=null;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").style.display=""});
-$("inst").onclick=()=>{if(dp){dp.prompt();dp=null;$("inst").style.display="none"}};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-
+let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").style.display=""});$("inst").onclick=()=>{if(dp){dp.prompt();dp=null;$("inst").style.display="none"}};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 $("rf").onclick=()=>{loadMarkets();if(newsLoaded)loadNews();if(cur&&$("t-ana").classList.contains("on"))loadDetail(cur)};
-loadMarkets();
-setInterval(loadMarkets,5*60*1000);
-setInterval(()=>{if(newsLoaded)loadNews()},10*60*1000);
+loadMarkets();setInterval(loadMarkets,5*60*1000);setInterval(()=>{if(newsLoaded)loadNews()},10*60*1000);
 </script>
-</body>
- </html>
+</body></html>
