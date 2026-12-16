@@ -9,44 +9,98 @@
 
 <style>
 :root{
- --bg:#070b14;--panel:#0d1422;--panel2:#111b2c;
- --line:#1d2a3d;--text:#edf3ff;--muted:#8d9ab0;
- --green:#29d391;--red:#ff5d72;--yellow:#f6c85f;
- --blue:#62a8ff;--shadow:0 12px 35px rgba(0,0,0,.28)
+ --bg:#070b14;
+ --panel:#0d1422;
+ --panel2:#111b2c;
+ --line:#1d2a3d;
+ --text:#edf3ff;
+ --muted:#8d9ab0;
+ --green:#29d391;
+ --red:#ff5d72;
+ --yellow:#f6c85f;
+ --blue:#62a8ff;
+ --shadow:0 12px 35px rgba(0,0,0,.28)
 }
+
 *{box-sizing:border-box}
+
 html,body{
- margin:0;background:radial-gradient(circle at 20% -10%,#162644 0,#070b14 38%);
+ margin:0;
+ background:radial-gradient(circle at 20% -10%,#162644 0,#070b14 38%);
  color:var(--text);
  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif
 }
+
 body{min-height:100vh}
+
 button,input{font:inherit}
 
-.wrap{max-width:1180px;margin:auto;padding:14px 14px 40px}
+.wrap{
+ max-width:1180px;
+ margin:auto;
+ padding:14px 14px 40px
+}
 
 header{
- display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:8px 2px 16px;position:sticky;top:0;z-index:20;
- background:rgba(7,11,20,.86);backdrop-filter:blur(16px)
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:8px 2px 16px;
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(7,11,20,.86);
+ backdrop-filter:blur(16px)
 }
 
-.brand{display:flex;align-items:center;gap:10px}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px
+}
+
 .logo{
- width:42px;height:42px;border-radius:13px;
+ width:42px;
+ height:42px;
+ border-radius:13px;
  background:linear-gradient(135deg,#2d8cff,#765cff);
- display:grid;place-items:center;font-weight:900;
+ display:grid;
+ place-items:center;
+ font-weight:900;
  box-shadow:0 8px 25px #0005
 }
-.brand h1{font-size:19px;margin:0}
-.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 
-.actions{display:flex;gap:7px}
-.btn{
- border:1px solid var(--line);background:#101a2a;color:var(--text);
- border-radius:10px;padding:9px 11px;font-weight:700;cursor:pointer
+.brand h1{
+ font-size:19px;
+ margin:0
 }
-.btn:hover{background:#172338}
+
+.brand small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:2px
+}
+
+.actions{
+ display:flex;
+ gap:7px
+}
+
+.btn{
+ border:1px solid var(--line);
+ background:#101a2a;
+ color:var(--text);
+ border-radius:10px;
+ padding:9px 11px;
+ font-weight:700;
+ cursor:pointer
+}
+
+.btn:hover{
+ background:#172338
+}
 
 .back-btn{
  display:none;
@@ -60,188 +114,425 @@ header{
 }
 
 .status{
- display:flex;align-items:center;gap:7px;
- color:var(--muted);font-size:11px;margin-bottom:10px
+ display:flex;
+ align-items:center;
+ gap:7px;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:10px
 }
+
 .dot{
- width:8px;height:8px;border-radius:50%;
- background:var(--green);box-shadow:0 0 12px var(--green)
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:var(--green);
+ box-shadow:0 0 12px var(--green)
 }
+
 .dot.bad{
- background:var(--red);box-shadow:0 0 12px var(--red)
+ background:var(--red);
+ box-shadow:0 0 12px var(--red)
 }
 
 .ticker{
- overflow:hidden;border:1px solid var(--line);
- background:#0b1220;border-radius:13px;margin-bottom:12px;
+ overflow:hidden;
+ border:1px solid var(--line);
+ background:#0b1220;
+ border-radius:13px;
+ margin-bottom:12px;
  white-space:nowrap
 }
+
 .ticker-track{
- display:flex;width:max-content;
+ display:flex;
+ width:max-content;
  animation:scroll 34s linear infinite
 }
+
 .tick{
- padding:10px 18px;border-right:1px solid var(--line);
+ padding:10px 18px;
+ border-right:1px solid var(--line);
  font-size:12px
 }
-.tick b{margin-left:5px}
+
+.tick b{
+ margin-left:5px
+}
+
 .up{color:var(--green)}
 .down{color:var(--red)}
 .flat{color:var(--yellow)}
-@keyframes scroll{to{transform:translateX(-50%)}}
 
-.tabs{display:flex;gap:7px;margin:12px 0}
+@keyframes scroll{
+ to{transform:translateX(-50%)}
+}
+
+.tabs{
+ display:flex;
+ gap:7px;
+ margin:12px 0
+}
+
 .tab{
- flex:1;padding:11px;border:1px solid var(--line);
- background:#0d1523;color:var(--muted);
- border-radius:11px;font-weight:800;cursor:pointer
+ flex:1;
+ padding:11px;
+ border:1px solid var(--line);
+ background:#0d1523;
+ color:var(--muted);
+ border-radius:11px;
+ font-weight:800;
+ cursor:pointer
 }
+
 .tab.active{
- background:#17263d;color:#fff;border-color:#31527b
+ background:#17263d;
+ color:#fff;
+ border-color:#31527b
 }
 
-.view{display:none}
-.view.active{display:block}
+.view{
+ display:none
+}
 
-.section{margin:16px 0}
+.view.active{
+ display:block
+}
+
+.section{
+ margin:16px 0
+}
+
 .section-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:9px
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:9px
 }
-.section h2{font-size:15px;margin:0}
-.section-head span{color:var(--muted);font-size:11px}
+
+.section h2{
+ font-size:15px;
+ margin:0
+}
+
+.section-head span{
+ color:var(--muted);
+ font-size:11px
+}
 
 .grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:9px
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px
 }
+
 .card{
  border:1px solid var(--line);
  background:linear-gradient(145deg,#101a2a,#0b121e);
- border-radius:15px;padding:13px;
- box-shadow:var(--shadow);min-width:0;
+ border-radius:15px;
+ padding:13px;
+ box-shadow:var(--shadow);
+ min-width:0;
  transition:.18s
 }
-.card.click{cursor:pointer}
+
+.card.click{
+ cursor:pointer
+}
+
 .card.click:hover{
  border-color:#38577f;
  transform:translateY(-1px)
 }
-.name{font-weight:800;font-size:12px}
-.sym{color:var(--muted);font-size:10px;margin-top:2px}
+
+.name{
+ font-weight:800;
+ font-size:12px
+}
+
+.sym{
+ color:var(--muted);
+ font-size:10px;
+ margin-top:2px
+}
+
 .price{
- font-size:20px;font-weight:900;margin-top:9px;
+ font-size:20px;
+ font-weight:900;
+ margin-top:9px;
  letter-spacing:-.5px
 }
-.chg{font-size:11px;margin-top:4px;font-weight:800}
-.meta{
- display:flex;justify-content:space-between;
- color:var(--muted);font-size:9px;margin-top:8px
-}
-.spark{width:100%;height:38px;margin-top:5px}
-.loading{color:var(--muted);font-size:11px}
-.error{color:var(--red);font-size:11px}
-.stale{color:var(--yellow)}
 
-.searchbox{display:flex;gap:8px;margin-bottom:10px}
-.searchbox input{
- flex:1;background:#0d1523;color:#fff;
- border:1px solid var(--line);border-radius:11px;
- padding:12px;outline:none
+.chg{
+ font-size:11px;
+ margin-top:4px;
+ font-weight:800
 }
-.searchbox input:focus{border-color:#31527b}
+
+.meta{
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:9px;
+ margin-top:8px
+}
+
+.spark{
+ width:100%;
+ height:38px;
+ margin-top:5px
+}
+
+.loading{
+ color:var(--muted);
+ font-size:11px
+}
+
+.error{
+ color:var(--red);
+ font-size:11px
+}
+
+.stale{
+ color:var(--yellow)
+}
+
+.searchbox{
+ display:flex;
+ gap:8px;
+ margin-bottom:10px
+}
+
+.searchbox input{
+ flex:1;
+ background:#0d1523;
+ color:#fff;
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:12px;
+ outline:none
+}
+
+.searchbox input:focus{
+ border-color:#31527b
+}
 
 .results{
- display:grid;grid-template-columns:repeat(3,1fr);gap:8px
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px
 }
+
 .result{
- padding:11px;border:1px solid var(--line);
- border-radius:11px;background:#0d1523;cursor:pointer
+ padding:11px;
+ border:1px solid var(--line);
+ border-radius:11px;
+ background:#0d1523;
+ cursor:pointer
 }
-.result:hover{background:#132039}
-.result b{font-size:12px}
+
+.result:hover{
+ background:#132039
+}
+
+.result b{
+ font-size:12px
+}
+
 .result small{
- display:block;color:var(--muted);margin-top:3px
+ display:block;
+ color:var(--muted);
+ margin-top:3px
 }
 
 .analysis{
- display:grid;grid-template-columns:1.25fr .75fr;gap:10px
+ display:grid;
+ grid-template-columns:1.25fr .75fr;
+ gap:10px
 }
+
 .chartbox,.signalbox{
  border:1px solid var(--line);
- background:#0d1523;border-radius:15px;padding:13px
+ background:#0d1523;
+ border-radius:15px;
+ padding:13px
 }
+
 .charttools{
- display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px
+ display:flex;
+ gap:6px;
+ flex-wrap:wrap;
+ margin-bottom:9px
 }
+
 .charttools button{
  border:1px solid var(--line);
- background:#111b2b;color:var(--muted);
- border-radius:8px;padding:7px 9px;font-size:11px
+ background:#111b2b;
+ color:var(--muted);
+ border-radius:8px;
+ padding:7px 9px;
+ font-size:11px
 }
-.charttools button.active{color:#fff;background:#1a2a43}
-.chartwrap{height:300px}
+
+.charttools button.active{
+ color:#fff;
+ background:#1a2a43
+}
+
+.chartwrap{
+ height:300px
+}
 
 .signal{
- padding:14px;border-radius:12px;
- background:#111b2a;margin-bottom:9px
+ padding:14px;
+ border-radius:12px;
+ background:#111b2a;
+ margin-bottom:9px
 }
-.signal strong{font-size:20px}
+
+.signal strong{
+ font-size:20px
+}
+
 .indicator{
- display:flex;justify-content:space-between;
- padding:9px 0;border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ padding:9px 0;
+ border-bottom:1px solid var(--line);
  font-size:12px
 }
-.indicator:last-child{border:0}
-.indicator span:last-child{font-weight:800}
+
+.indicator:last-child{
+ border:0
+}
+
+.indicator span:last-child{
+ font-weight:800
+}
 
 .news{
- display:grid;grid-template-columns:repeat(2,1fr);gap:9px
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:9px
 }
+
 .newsitem{
  border:1px solid var(--line);
- background:#0d1523;border-radius:14px;padding:13px
+ background:#0d1523;
+ border-radius:14px;
+ padding:13px
 }
+
 .newsitem a{
- color:#fff;text-decoration:none;font-weight:800;
- font-size:13px;line-height:1.35
+ color:#fff;
+ text-decoration:none;
+ font-weight:800;
+ font-size:13px;
+ line-height:1.35
 }
-.newsitem a:hover{color:var(--blue)}
+
+.newsitem a:hover{
+ color:var(--blue)
+}
+
 .newsitem p{
- color:var(--muted);font-size:10px;margin:7px 0 0
+ color:var(--muted);
+ font-size:10px;
+ margin:7px 0 0
 }
+
 .news-source{
  display:inline-block;
- font-size:9px;color:var(--blue);
+ font-size:9px;
+ color:var(--blue);
  margin-bottom:5px
 }
 
-.watch{
- display:flex;align-items:center;
- justify-content:space-between;gap:8px
+.news-translated{
+ display:inline-block;
+ margin-left:6px;
+ padding:2px 5px;
+ border-radius:5px;
+ background:#162a27;
+ color:var(--green);
+ font-size:8px;
+ font-weight:800
 }
-.star{cursor:pointer;font-size:18px}
+
+.watch{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px
+}
+
+.star{
+ cursor:pointer;
+ font-size:18px
+}
 
 .footer{
- text-align:center;color:#65738a;
- font-size:10px;line-height:1.5;margin-top:28px
+ text-align:center;
+ color:#65738a;
+ font-size:10px;
+ line-height:1.5;
+ margin-top:28px
 }
 
 @media(max-width:850px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .analysis{grid-template-columns:1fr}
- .results{grid-template-columns:1fr 1fr}
+
+ .grid{
+  grid-template-columns:repeat(2,1fr)
+ }
+
+ .analysis{
+  grid-template-columns:1fr
+ }
+
+ .results{
+  grid-template-columns:1fr 1fr
+ }
+
 }
 
 @media(max-width:520px){
- .wrap{padding:9px 9px 30px}
- .grid{gap:7px}
- .card{padding:11px}
- .price{font-size:18px}
- .news{grid-template-columns:1fr}
- .results{grid-template-columns:1fr}
- .brand h1{font-size:16px}
- .actions .btn span{display:none}
- .chartwrap{height:260px}
+
+ .wrap{
+  padding:9px 9px 30px
+ }
+
+ .grid{
+  gap:7px
+ }
+
+ .card{
+  padding:11px
+ }
+
+ .price{
+  font-size:18px
+ }
+
+ .news{
+  grid-template-columns:1fr
+ }
+
+ .results{
+  grid-template-columns:1fr
+ }
+
+ .brand h1{
+  font-size:16px
+ }
+
+ .actions .btn span{
+  display:none
+ }
+
+ .chartwrap{
+  height:260px
+ }
+
 }
 </style>
 </head>
@@ -252,229 +543,337 @@ header{
 
 <header>
 
-  <div class="brand">
-    <button class="back-btn" id="backBtn">←</button>
+ <div class="brand">
 
-    <div class="logo">₺</div>
+  <button
+   class="back-btn"
+   id="backBtn"
+  >←</button>
 
-    <div>
-      <h1>Borsa Analiz Pro</h1>
-      <small>Çoklu kaynak • önbellekli • teknik analiz</small>
-    </div>
+  <div class="logo">₺</div>
+
+  <div>
+   <h1>Borsa Analiz Pro</h1>
+   <small>
+    Çoklu kaynak • önbellekli • teknik analiz
+   </small>
   </div>
 
-  <div class="actions">
-    <button class="btn" id="installBtn" hidden>＋</button>
-    <button class="btn" id="refreshBtn">↻ <span>Yenile</span></button>
-  </div>
+ </div>
+
+ <div class="actions">
+
+  <button
+   class="btn"
+   id="installBtn"
+   hidden
+  >＋</button>
+
+  <button
+   class="btn"
+   id="refreshBtn"
+  >
+   ↻ <span>Yenile</span>
+  </button>
+
+ </div>
 
 </header>
 
+
 <div class="status">
- <i class="dot" id="statusDot"></i>
- <span id="statusText">Veriler hazırlanıyor...</span>
+
+ <i
+  class="dot"
+  id="statusDot"
+ ></i>
+
+ <span id="statusText">
+  Veriler hazırlanıyor...
+ </span>
+
 </div>
 
+
 <div class="ticker">
- <div class="ticker-track" id="ticker">
-  <div class="tick">Piyasa verileri yükleniyor...</div>
+
+ <div
+  class="ticker-track"
+  id="ticker"
+ >
+
+  <div class="tick">
+   Piyasa verileri yükleniyor...
+  </div>
+
  </div>
+
 </div>
+
 
 <div class="tabs">
 
-<button class="tab active" data-tab="markets">
- Piyasalar
-</button>
+ <button
+  class="tab active"
+  data-tab="markets"
+ >
+  Piyasalar
+ </button>
 
-<button class="tab" data-tab="analysis">
- Analiz
-</button>
+ <button
+  class="tab"
+  data-tab="analysis"
+ >
+  Analiz
+ </button>
 
-<button class="tab" data-tab="news">
- Haberler
-</button>
+ <button
+  class="tab"
+  data-tab="news"
+ >
+  Haberler
+ </button>
 
 </div>
 
 
-<section class="view active" id="markets">
+<section
+ class="view active"
+ id="markets"
+>
 
-  <div class="section">
+ <div class="section">
 
-    <div class="section-head">
-      <h2>Öne Çıkanlar</h2>
-      <span id="updated">—</span>
-    </div>
+  <div class="section-head">
 
-    <div class="grid" id="highlights"></div>
+   <h2>Öne Çıkanlar</h2>
 
-  </div>
-
-
-  <div class="section">
-
-    <div class="section-head">
-      <h2>Döviz & Altın</h2>
-      <span>kaynak yedekli</span>
-    </div>
-
-    <div class="grid" id="fx"></div>
+   <span id="updated">—</span>
 
   </div>
 
+  <div
+   class="grid"
+   id="highlights"
+  ></div>
 
-  <div class="section">
-
-    <div class="section-head">
-      <h2>Emtia & Kripto</h2>
-      <span>otomatik yenilenir</span>
-    </div>
-
-    <div class="grid" id="crypto"></div>
-
-  </div>
+ </div>
 
 
-  <div class="section">
+ <div class="section">
 
-    <div class="section-head">
-      <h2>Endeksler</h2>
-      <span>Yahoo Chart</span>
-    </div>
+  <div class="section-head">
 
-    <div class="grid" id="indexes"></div>
+   <h2>Döviz & Altın</h2>
+
+   <span>kaynak yedekli</span>
 
   </div>
 
+  <div
+   class="grid"
+   id="fx"
+  ></div>
 
-  <div class="section">
+ </div>
 
-    <div class="section-head">
-      <h2>Hızlı Arama</h2>
-      <span>hisse / ETF / endeks</span>
-    </div>
 
-    <div class="searchbox">
+ <div class="section">
 
-      <input
-       id="searchInput"
-       placeholder="THYAO, AAPL, NVDA, BTC-USD..."
-      >
+  <div class="section-head">
 
-      <button class="btn" id="searchBtn">
-       Ara
-      </button>
+   <h2>Emtia & Kripto</h2>
 
-    </div>
-
-    <div class="results" id="searchResults"></div>
+   <span>otomatik yenilenir</span>
 
   </div>
 
+  <div
+   class="grid"
+   id="crypto"
+  ></div>
 
-  <div class="section">
+ </div>
 
-    <div class="section-head">
-      <h2>Takip Listem</h2>
-      <span>cihazda saklanır</span>
-    </div>
 
-    <div class="grid" id="watchlist"></div>
+ <div class="section">
+
+  <div class="section-head">
+
+   <h2>Endeksler</h2>
+
+   <span>Yahoo Chart</span>
 
   </div>
+
+  <div
+   class="grid"
+   id="indexes"
+  ></div>
+
+ </div>
+
+
+ <div class="section">
+
+  <div class="section-head">
+
+   <h2>Hızlı Arama</h2>
+
+   <span>hisse / ETF / endeks</span>
+
+  </div>
+
+  <div class="searchbox">
+
+   <input
+    id="searchInput"
+    placeholder="THYAO, AAPL, NVDA, BTC-USD..."
+   >
+
+   <button
+    class="btn"
+    id="searchBtn"
+   >
+    Ara
+   </button>
+
+  </div>
+
+  <div
+   class="results"
+   id="searchResults"
+  ></div>
+
+ </div>
+
+
+ <div class="section">
+
+  <div class="section-head">
+
+   <h2>Takip Listem</h2>
+
+   <span>cihazda saklanır</span>
+
+  </div>
+
+  <div
+   class="grid"
+   id="watchlist"
+  ></div>
+
+ </div>
 
 </section>
 
 
-<section class="view" id="analysis">
+<section
+ class="view"
+ id="analysis"
+>
 
-  <div class="section">
+ <div class="section">
 
-    <div class="section-head">
+  <div class="section-head">
 
-      <h2 id="analysisTitle">
-       Teknik Analiz
-      </h2>
+   <h2 id="analysisTitle">
+    Teknik Analiz
+   </h2>
 
-      <span id="analysisSub">
-       Bir enstrüman seç
-      </span>
-
-    </div>
-
-
-    <div class="analysis">
-
-      <div class="chartbox">
-
-        <div class="charttools" id="periods">
-
-          <button data-range="1mo">
-           1A
-          </button>
-
-          <button data-range="3mo" class="active">
-           3A
-          </button>
-
-          <button data-range="6mo">
-           6A
-          </button>
-
-          <button data-range="1y">
-           1Y
-          </button>
-
-          <button data-range="5y">
-           5Y
-          </button>
-
-        </div>
-
-        <div class="chartwrap">
-         <canvas id="priceChart"></canvas>
-        </div>
-
-      </div>
-
-
-      <div class="signalbox" id="signals">
-
-        <div class="loading">
-         Analiz için bir kart seç.
-        </div>
-
-      </div>
-
-    </div>
+   <span id="analysisSub">
+    Bir enstrüman seç
+   </span>
 
   </div>
+
+
+  <div class="analysis">
+
+   <div class="chartbox">
+
+    <div
+     class="charttools"
+     id="periods"
+    >
+
+     <button data-range="1mo">
+      1A
+     </button>
+
+     <button
+      data-range="3mo"
+      class="active"
+     >
+      3A
+     </button>
+
+     <button data-range="6mo">
+      6A
+     </button>
+
+     <button data-range="1y">
+      1Y
+     </button>
+
+     <button data-range="5y">
+      5Y
+     </button>
+
+    </div>
+
+    <div class="chartwrap">
+     <canvas id="priceChart"></canvas>
+    </div>
+
+   </div>
+
+
+   <div
+    class="signalbox"
+    id="signals"
+   >
+
+    <div class="loading">
+     Analiz için bir kart seç.
+    </div>
+
+   </div>
+
+  </div>
+
+ </div>
 
 </section>
 
 
-<section class="view" id="news">
+<section
+ class="view"
+ id="news"
+>
 
-  <div class="section">
+ <div class="section">
 
-    <div class="section-head">
+  <div class="section-head">
 
-      <h2>Piyasa Haberleri</h2>
+   <h2>Piyasa Haberleri</h2>
 
-      <span id="newsTime">—</span>
-
-    </div>
-
-    <div class="news" id="newsList">
-
-      <div class="loading">
-       Haberler yükleniyor...
-      </div>
-
-    </div>
+   <span id="newsTime">—</span>
 
   </div>
+
+  <div
+   class="news"
+   id="newsList"
+  >
+
+   <div class="loading">
+    Haberler yükleniyor...
+   </div>
+
+  </div>
+
+ </div>
 
 </section>
 
@@ -507,7 +906,11 @@ const Y='https://query1.finance.yahoo.com';
 
 const P='https://proxy.cors.dev/';
 
-const CACHE='borsa-pro-v4';
+const CACHE='borsa-pro-v5';
+
+const NEWS_CACHE='bpro-news-tr-v2';
+
+const NEWS_TRANSLATE_CACHE='bpro-news-translate-v2';
 
 const TTL=1000*60*8;
 
@@ -603,11 +1006,12 @@ let watch=JSON.parse(
 );
 
 
-const $=s=>document.querySelector(s);
+const $=s=>
+ document.querySelector(s);
 
 
 const fmt=(n,d=2)=>
- Number.isFinite(n)
+ Number.isFinite(Number(n))
  ?
  new Intl.NumberFormat(
   'tr-TR',
@@ -615,7 +1019,7 @@ const fmt=(n,d=2)=>
    minimumFractionDigits:d,
    maximumFractionDigits:d
   }
- ).format(n)
+ ).format(Number(n))
  :
  '—';
 
@@ -627,6 +1031,18 @@ function cls(v){
   :v<0
   ?'down'
   :'flat';
+
+}
+
+
+function esc(v){
+
+ return String(v??'')
+  .replace(/&/g,'&amp;')
+  .replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;')
+  .replace(/'/g,'&#039;');
 
 }
 
@@ -660,27 +1076,35 @@ function loadCache(){
 }
 
 
-async function fetchJSON(url,timeout=12000){
+async function fetchJSON(
+ url,
+ timeout=12000
+){
 
- const c=new AbortController();
+ const c=
+  new AbortController();
 
- const t=setTimeout(
-  ()=>c.abort(),
-  timeout
- );
+ const t=
+  setTimeout(
+   ()=>c.abort(),
+   timeout
+  );
 
  try{
 
-  let r=await fetch(
-   url,
-   {
-    signal:c.signal,
-    cache:'no-store'
-   }
-  );
+  let r=
+   await fetch(
+    url,
+    {
+     signal:c.signal,
+     cache:'no-store'
+    }
+   );
 
   if(!r.ok)
-   throw Error('HTTP '+r.status);
+   throw Error(
+    'HTTP '+r.status
+   );
 
   return await r.json();
 
@@ -700,11 +1124,11 @@ async function yahoo(
 ){
 
  const raw=
- `${Y}/v8/finance/chart/`+
- `${encodeURIComponent(symbol)}`+
- `?range=${range}`+
- `&interval=${interval}`+
- `&events=div%2Csplits`;
+  `${Y}/v8/finance/chart/`+
+  `${encodeURIComponent(symbol)}`+
+  `?range=${range}`+
+  `&interval=${interval}`+
+  `&events=div%2Csplits`;
 
 
  const urls=[
@@ -720,51 +1144,61 @@ async function yahoo(
  let last;
 
 
- for(const u of urls){
+ for(
+  const u of urls
+ ){
 
   try{
 
-   const d=await fetchJSON(u);
+   const d=
+    await fetchJSON(u);
 
    const r=
     d?.chart?.result?.[0];
 
    if(!r)
-    throw Error('Yahoo veri yok');
+    throw Error(
+     'Yahoo veri yok'
+    );
 
-
-   const m=r.meta||{};
+   const m=
+    r.meta||{};
 
    const q=
     r.indicators?.quote?.[0]||{};
 
+   const ts=
+    r.timestamp||[];
 
-   const ts=r.timestamp||[];
 
+   const rows=
+    ts
+    .map(
+     (t,i)=>({
 
-   const rows=ts
-    .map((t,i)=>({
+      t:t*1000,
 
-     t:t*1000,
+      o:q.open?.[i],
 
-     o:q.open?.[i],
+      h:q.high?.[i],
 
-     h:q.high?.[i],
+      l:q.low?.[i],
 
-     l:q.low?.[i],
+      c:q.close?.[i],
 
-     c:q.close?.[i],
+      v:q.volume?.[i]
 
-     v:q.volume?.[i]
-
-    }))
+     })
+    )
     .filter(
      x=>Number.isFinite(x.c)
     );
 
 
    if(!rows.length)
-    throw Error('Boş seri');
+    throw Error(
+     'Boş seri'
+    );
 
 
    const price=
@@ -804,7 +1238,8 @@ async function yahoo(
 
     prev,
 
-    change:price-prev,
+    change:
+     price-prev,
 
     pct:
      prev
@@ -813,7 +1248,8 @@ async function yahoo(
      :
      0,
 
-    currency:m.currency||'',
+    currency:
+     m.currency||'',
 
     rows,
 
@@ -842,14 +1278,21 @@ async function yahoo(
 
 async function coin(id){
 
- const d=await fetchJSON(
+ const d=
+  await fetchJSON(
 
-  `https://api.coingecko.com/api/v3/simple/price`+
-  `?ids=${id}`+
-  `&vs_currencies=usd`+
-  `&include_24hr_change=true`
+   `https://api.coingecko.com/api/v3/simple/price`+
+   `?ids=${id}`+
+   `&vs_currencies=usd`+
+   `&include_24hr_change=true`
 
- );
+  );
+
+
+ if(!d?.[id])
+  throw Error(
+   'CoinGecko veri yok'
+  );
 
 
  return{
@@ -903,7 +1346,11 @@ function simpleData(
 }
 
 
-function card(id,d,extra=''){
+function card(
+ id,
+ d,
+ extra=''
+){
 
  if(!d){
 
@@ -922,14 +1369,18 @@ function card(id,d,extra=''){
   Date.now()-d.at>TTL;
 
 
- const p=Number(d.price);
+ const p=
+  Number(d.price);
 
- const pc=Number(d.pct);
+ const pc=
+  Number(d.pct);
 
 
- const name=d.name||id;
+ const name=
+  d.name||id;
 
- const sym=d.symbol||id;
+ const sym=
+  d.symbol||id;
 
 
  const pts=
@@ -959,11 +1410,12 @@ function card(id,d,extra=''){
 
  if(pts.length>1){
 
-  path=pts.map(
-   (v,i)=>
-   `${i*(100/(pts.length-1))},`+
-   `${100-(v-min)/(max-min||1)*90-5}`
-  ).join(' ');
+  path=
+   pts.map(
+    (v,i)=>
+    `${i*(100/(pts.length-1))},`+
+    `${100-(v-min)/(max-min||1)*90-5}`
+   ).join(' ');
 
  }
 
@@ -1099,12 +1551,18 @@ async function loadMarkets(){
 
 
  jobs.push(
-  loadCoin('btc','bitcoin')
+  loadCoin(
+   'btc',
+   'bitcoin'
+  )
  );
 
 
  jobs.push(
-  loadCoin('eth','ethereum')
+  loadCoin(
+   'eth',
+   'ethereum'
+  )
  );
 
 
@@ -1118,9 +1576,11 @@ async function loadMarkets(){
   state.data.usd
  ){
 
-  const g=state.data.gold;
+  const g=
+   state.data.gold;
 
-  const u=state.data.usd;
+  const u=
+   state.data.usd;
 
 
   const gp=
@@ -1172,7 +1632,8 @@ async function loadMarkets(){
 
 async function loadOne(k){
 
- const s=symbols[k];
+ const s=
+  symbols[k];
 
 
  try{
@@ -1185,9 +1646,11 @@ async function loadOne(k){
    );
 
 
-  d.name=s.name;
+  d.name=
+   s.name;
 
-  d.symbol=s.sym;
+  d.symbol=
+   s.sym;
 
   state.data[k]=d;
 
@@ -1204,7 +1667,10 @@ async function loadOne(k){
 }
 
 
-async function loadCoin(k,id){
+async function loadCoin(
+ k,
+ id
+){
 
  try{
 
@@ -1246,7 +1712,8 @@ function renderAll(){
   'btc',
   'gold'
  ]
- .map(k=>
+ .map(
+  k=>
 
   state.data[k]
 
@@ -1263,9 +1730,13 @@ function renderAll(){
   <div class="card">
 
    <div class="name">
-    ${k==='gram'
-     ?'Gram Altın'
-     :symbols[k]?.name||k}
+    ${
+     k==='gram'
+     ?
+     'Gram Altın'
+     :
+     symbols[k]?.name||k
+    }
    </div>
 
    <div class="loading">
@@ -1286,19 +1757,31 @@ function renderAll(){
   'gbp',
   'gram'
  ]
- .map(k=>
+ .map(
+  k=>
 
   state.data[k]
+
   ?
-  card(k,state.data[k])
+
+  card(
+   k,
+   state.data[k]
+  )
+
   :
+
   `
   <div class="card">
 
    <div class="name">
-    ${k==='gram'
-     ?'Gram Altın'
-     :symbols[k].name}
+    ${
+     k==='gram'
+     ?
+     'Gram Altın'
+     :
+     symbols[k].name
+    }
    </div>
 
    <div class="loading">
@@ -1320,12 +1803,20 @@ function renderAll(){
   'btc',
   'eth'
  ]
- .map(k=>
+ .map(
+  k=>
 
   state.data[k]
+
   ?
-  card(k,state.data[k])
+
+  card(
+   k,
+   state.data[k]
+  )
+
   :
+
   `
   <div class="card">
 
@@ -1351,12 +1842,20 @@ function renderAll(){
   'nasdaq',
   'dax'
  ]
- .map(k=>
+ .map(
+  k=>
 
   state.data[k]
+
   ?
-  card(k,state.data[k])
+
+  card(
+   k,
+   state.data[k]
+  )
+
   :
+
   `
   <div class="card">
 
@@ -1376,7 +1875,8 @@ function renderAll(){
 
  $('#watchlist').innerHTML=
 
- watch.map(s=>
+ watch.map(
+  s=>
 
   state.data[s]
 
@@ -1420,38 +1920,44 @@ function renderAll(){
   'gold',
   'brent'
  ]
- .filter(k=>state.data[k])
- .map(k=>{
+ .filter(
+  k=>state.data[k]
+ )
+ .map(
+  k=>{
 
-  let d=state.data[k];
+   let d=
+    state.data[k];
 
-  return `
+   return `
 
-   <div class="tick">
+    <div class="tick">
 
-    ${esc(d.name)}
+     ${esc(d.name)}
 
-    <b class="${cls(d.pct)}">
+     <b class="${cls(d.pct)}">
 
-     ${fmt(
-      d.price,
-      d.price>100?2:4
-     )}
+      ${fmt(
+       d.price,
+       d.price>100?2:4
+      )}
 
-     ${d.pct>=0?'▲':'▼'}
+      ${d.pct>=0?'▲':'▼'}
 
-     ${fmt(
-      Math.abs(d.pct),
-      2
-     )}%
+      ${fmt(
+       Math.abs(d.pct),
+       2
+      )}%
 
-    </b>
+     </b>
 
-   </div>
+    </div>
 
-  `;
+   `;
 
- }).join('');
+  }
+ )
+ .join('');
 
 
  $('#ticker').innerHTML=
@@ -1482,10 +1988,13 @@ function calc(rows){
  const c=
   rows
   .map(x=>x.c)
-  .filter(Number.isFinite);
+  .filter(
+   Number.isFinite
+  );
 
 
- const n=c.length;
+ const n=
+  c.length;
 
 
  const sma=(a,p)=>
@@ -1501,9 +2010,11 @@ function calc(rows){
    )/p;
 
 
- const s20=sma(c,20);
+ const s20=
+  sma(c,20);
 
- const s50=sma(c,50);
+ const s50=
+  sma(c,50);
 
 
  let gains=[];
@@ -1559,9 +2070,11 @@ function calc(rows){
 
  let ema=(arr,p)=>{
 
-  let k=2/(p+1);
+  let k=
+   2/(p+1);
 
-  let v=arr[0];
+  let v=
+   arr[0];
 
   for(
    let i=1;
@@ -1605,7 +2118,8 @@ function calc(rows){
   2*Math.sqrt(sd);
 
 
- let last=c.at(-1);
+ let last=
+  c.at(-1);
 
  let score=0;
 
@@ -1675,9 +2189,12 @@ function calc(rows){
 }
 
 
-async function openAnalysis(sym){
+async function openAnalysis(
+ sym
+){
 
- state.selected=sym;
+ state.selected=
+  sym;
 
 
  document
@@ -1748,7 +2265,8 @@ async function openAnalysis(sym){
  }
 
 
- const a=calc(d.rows);
+ const a=
+  calc(d.rows);
 
 
  $('#analysisSub').textContent=
@@ -1826,14 +2344,16 @@ async function openAnalysis(sym){
 
 function drawChart(d){
 
- const ctx=$('#priceChart');
+ const ctx=
+  $('#priceChart');
 
 
  if(state.chart)
   state.chart.destroy();
 
 
- const rows=d.rows||[];
+ const rows=
+  d.rows||[];
 
 
  const labels=
@@ -1851,7 +2371,9 @@ function drawChart(d){
 
 
  const vals=
-  rows.map(x=>x.c);
+  rows.map(
+   x=>x.c
+  );
 
 
  const s20=
@@ -1986,7 +2508,8 @@ async function search(){
   .trim();
 
 
- if(!q)return;
+ if(!q)
+  return;
 
 
  $('#searchResults').innerHTML=
@@ -2014,7 +2537,9 @@ async function search(){
 
   const rows=
    (d.quotes||[])
-   .filter(x=>x.symbol)
+   .filter(
+    x=>x.symbol
+   )
    .slice(0,10);
 
 
@@ -2068,19 +2593,25 @@ async function search(){
 }
 
 
-async function addWatch(sym){
+async function addWatch(
+ sym
+){
 
- if(watch.includes(sym))
+ if(watch.includes(sym)){
+
   watch=
    watch.filter(
     x=>x!==sym
    );
 
- else
+ }else{
+
   watch=[
    sym,
    ...watch
   ].slice(0,12);
+
+ }
 
 
  localStorage.setItem(
@@ -2117,111 +2648,103 @@ async function addWatch(sym){
 }
 
 
-/*
-  HABER SISTEMI
+/* =========================================================
+   HABER SİSTEMİ
+   ========================================================= */
 
-  Önce Türkçe RSS kaynaklarını dener.
-  Daha sonra İngilizce kaynaklara düşer.
-  İngilizce başlıklar için basit yerleşik
-  çeviri sözlüğü kullanılır.
+const NEWS_TRANSLATE_CACHE_TTL=
+ 1000*60*60*24*7;
+
+
+/*
+ Türkçe karakter / kelime kontrolü.
+ Başlığın zaten Türkçe olma ihtimalini
+ oldukça iyi yakalar.
 */
 
-function translateNews(title){
+function looksTurkish(text){
 
- const dict={
-
-  'stocks':'Hisseler',
-  'stock':'Hisse',
-  'shares':'Hisseler',
-  'market':'Piyasa',
-  'markets':'Piyasalar',
-  'business':'İş dünyası',
-  'economy':'Ekonomi',
-  'economic':'Ekonomik',
-  'inflation':'Enflasyon',
-  'interest rates':'Faiz oranları',
-  'interest rate':'Faiz oranı',
-  'central bank':'Merkez bankası',
-  'fed':'Fed',
-  'gold':'Altın',
-  'oil':'Petrol',
-  'bitcoin':'Bitcoin',
-  'crypto':'Kripto',
-  'cryptocurrency':'Kripto para',
-  'shares rise':'Hisseler yükseldi',
-  'shares fall':'Hisseler düştü',
-  'stocks rise':'Hisseler yükseldi',
-  'stocks fall':'Hisseler düştü',
-  'rises':'yükseldi',
-  'falls':'geriledi',
-  'rose':'yükseldi',
-  'fell':'geriledi',
-  'surges':'sert yükseldi',
-  'surge':'sert yükseliş',
-  'drops':'düştü',
-  'drop':'düşüş',
-  'oil prices':'petrol fiyatları',
-  'gold prices':'altın fiyatları',
-  'investors':'yatırımcılar',
-  'investor':'yatırımcı',
-  'revenue':'gelir',
-  'profit':'kâr',
-  'profits':'kârlar',
-  'earnings':'finansal sonuçlar',
-  'forecast':'tahmin',
-  'outlook':'beklenti',
-  'company':'şirket',
-  'companies':'şirketler',
-  'bank':'banka',
-  'banks':'bankalar',
-  'turkey':'Türkiye',
-  'turkish':'Türk',
-  'dollar':'dolar',
-  'euro':'euro',
-  'price':'fiyat',
-  'prices':'fiyatlar',
-  'trading':'işlem',
-  'trade':'ticaret',
-  'global':'küresel',
-  'world':'dünya',
-  'new':'yeni',
-  'latest':'son',
-  'today':'bugün',
-  'yesterday':'dün',
-  'report':'rapor',
-  'reports':'raporlar',
-  'warning':'uyarı',
-  'growth':'büyüme',
-  'rate':'oran',
-  'rates':'oranlar'
-
- };
+ const t=
+  String(text||'')
+  .toLowerCase();
 
 
- let out=title;
+ if(
+  /[çğıöşü]/i.test(t)
+ )
+  return true;
 
 
- Object.keys(dict)
-  .sort(
-   (a,b)=>b.length-a.length
-  )
-  .forEach(k=>{
+ const words=[
+  've',
+  'ile',
+  'için',
+  'olan',
+  'oldu',
+  'olacak',
+  'sonra',
+  'önce',
+  'yeni',
+  'piyasa',
+  'borsa',
+  'hisse',
+  'hisseler',
+  'altın',
+  'dolar',
+  'euro',
+  'faiz',
+  'şirket',
+  'ekonomi',
+  'yatırımcı',
+  'yükseldi',
+  'geriledi',
+  'düştü'
+ ];
 
-   out=
-    out.replace(
-     new RegExp(
-      '\\b'+
-      k.replace(
-       /[.*+?^${}()|[\]\\]/g,
-       '\\$&'
-      )+
-      '\\b',
-      'gi'
-     ),
-     dict[k]
-    );
 
-  });
+ const hits=
+  words.filter(
+   w=>
+    new RegExp(
+     '\\b'+
+     w+
+     '\\b',
+     'i'
+    ).test(t)
+  ).length;
+
+
+ return hits>=2;
+
+}
+
+
+/*
+ HTML entity temizleme.
+ Bazı RSS kaynakları başlıklarda
+ &amp; gibi karakterler gönderebilir.
+*/
+
+function cleanNewsTitle(title){
+
+ let out=
+  String(title||'');
+
+
+ const box=
+  document.createElement('textarea');
+
+ box.innerHTML=
+  out;
+
+ out=
+  box.value;
+
+
+ out=
+  out
+  .replace(/\s+/g,' ')
+  .trim();
 
 
  return out;
@@ -2229,17 +2752,587 @@ function translateNews(title){
 }
 
 
-async function parseRSS(url,source){
+/*
+ İngilizce finans haberleri için
+ yerleşik yedek sözlük.
+
+ Gerçek çeviri servisi başarısız olursa
+ bu sistem yine başlığı anlamlı şekilde
+ Türkçeleştirmeye çalışır.
+*/
+
+function fallbackTranslateNews(
+ title
+){
+
+ let out=
+  cleanNewsTitle(title);
+
+
+ const dict={
+
+  'stock market':'borsa piyasası',
+  'stock markets':'borsa piyasaları',
+  'stock prices':'hisse fiyatları',
+  'share prices':'hisse fiyatları',
+
+  'stocks':'hisseler',
+  'stock':'hisse',
+  'shares':'hisseler',
+  'share':'hisse',
+
+  'market':'piyasa',
+  'markets':'piyasalar',
+
+  'business':'iş dünyası',
+  'economy':'ekonomi',
+  'economic':'ekonomik',
+
+  'inflation':'enflasyon',
+  'interest rates':'faiz oranları',
+  'interest rate':'faiz oranı',
+
+  'central bank':'merkez bankası',
+  'central banks':'merkez bankaları',
+
+  'federal reserve':'ABD Merkez Bankası',
+  'fed':'Fed',
+
+  'gold prices':'altın fiyatları',
+  'gold price':'altın fiyatı',
+  'gold':'altın',
+
+  'oil prices':'petrol fiyatları',
+  'oil price':'petrol fiyatı',
+  'oil':'petrol',
+
+  'bitcoin':'Bitcoin',
+  'ethereum':'Ethereum',
+  'crypto':'kripto',
+  'cryptocurrency':'kripto para',
+  'cryptocurrencies':'kripto paralar',
+
+  'investors':'yatırımcılar',
+  'investor':'yatırımcı',
+
+  'revenue':'gelir',
+  'profits':'kârlar',
+  'profit':'kâr',
+  'earnings':'finansal sonuçlar',
+  'loss':'zarar',
+  'losses':'zararlar',
+
+  'forecast':'tahmin',
+  'forecasts':'tahminler',
+  'outlook':'beklenti',
+  'expectations':'beklentiler',
+
+  'company':'şirket',
+  'companies':'şirketler',
+
+  'bank':'banka',
+  'banks':'bankalar',
+
+  'turkey':'Türkiye',
+  'turkish':'Türk',
+
+  'dollar':'dolar',
+  'dollars':'dolar',
+  'euro':'euro',
+  'pound':'sterlin',
+
+  'price':'fiyat',
+  'prices':'fiyatlar',
+
+  'trading':'işlem',
+  'trade':'ticaret',
+
+  'global':'küresel',
+  'world':'dünya',
+
+  'new':'yeni',
+  'latest':'son',
+  'today':'bugün',
+  'yesterday':'dün',
+
+  'report':'rapor',
+  'reports':'raporlar',
+
+  'warning':'uyarı',
+  'warnings':'uyarılar',
+
+  'growth':'büyüme',
+  'rate':'oran',
+  'rates':'oranlar',
+
+  'rises':'yükseliyor',
+  'rise':'yükseliş',
+  'rose':'yükseldi',
+
+  'rising':'yükseliyor',
+  'falls':'geriliyor',
+  'fall':'düşüş',
+  'fell':'geriledi',
+  'falling':'geriliyor',
+
+  'surges':'sert yükseliyor',
+  'surge':'sert yükseliş',
+  'surged':'sert yükseldi',
+
+  'drops':'düşüyor',
+  'drop':'düşüş',
+  'dropped':'düştü',
+
+  'cuts':'indirimler',
+  'cut':'indirim',
+  'hikes':'artışlar',
+  'hike':'artış',
+
+  'jobs':'istihdam',
+  'job':'istihdam',
+
+  'sales':'satışlar',
+  'sale':'satış',
+
+  'demand':'talep',
+  'supply':'arz',
+
+  'deal':'anlaşma',
+  'deals':'anlaşmalar',
+
+  'shares rise':'hisseler yükseliyor',
+  'shares fall':'hisseler düşüyor',
+
+  'stocks rise':'hisseler yükseliyor',
+  'stocks fall':'hisseler düşüyor',
+
+  'markets rise':'piyasalar yükseliyor',
+  'markets fall':'piyasalar düşüyor',
+
+  'oil prices rise':'petrol fiyatları yükseliyor',
+  'oil prices fall':'petrol fiyatları düşüyor',
+
+  'gold prices rise':'altın fiyatları yükseliyor',
+  'gold prices fall':'altın fiyatları düşüyor',
+
+  'investors await':'yatırımcılar bekliyor',
+  'investors watch':'yatırımcılar izliyor',
+
+  'company reports':'şirket açıkladı',
+  'company says':'şirket açıkladı',
+
+  'according to':'göre',
+
+  'amid':'ortasında',
+  'after':'sonrasında',
+  'before':'öncesinde',
+  'as':'olarak',
+  'with':'ile',
+  'from':'-den',
+  'to':'-e',
+
+  'higher':'daha yüksek',
+  'lower':'daha düşük',
+  'strong':'güçlü',
+  'weak':'zayıf',
+
+  'record high':'rekor seviye',
+  'record low':'rekor düşük seviye',
+
+  'economic growth':'ekonomik büyüme',
+  'economic outlook':'ekonomik görünüm',
+
+  'market volatility':'piyasa oynaklığı',
+  'market volatility rises':'piyasa oynaklığı artıyor',
+
+  'rate decision':'faiz kararı',
+  'rate decision expected':'faiz kararı bekleniyor'
+
+ };
+
+
+ Object.keys(dict)
+  .sort(
+   (a,b)=>
+    b.length-a.length
+  )
+  .forEach(
+   key=>{
+
+    const safe=
+     key.replace(
+      /[.*+?^${}()|[\]\\]/g,
+      '\\$&'
+     );
+
+    out=
+     out.replace(
+      new RegExp(
+       '\\b'+safe+'\\b',
+       'gi'
+      ),
+      dict[key]
+     );
+
+   }
+  );
+
+
+ return out;
+
+}
+
+
+/*
+ Çeviri önbelleği.
+ Aynı haber tekrar geldiğinde
+ API'ye tekrar gitmez.
+*/
+
+function getTranslationCache(){
+
+ try{
+
+  return JSON.parse(
+   localStorage.getItem(
+    NEWS_TRANSLATE_CACHE
+   )||'{}'
+  );
+
+ }catch(e){
+
+  return {};
+
+ }
+
+}
+
+
+function saveTranslationCache(
+ cache
+){
+
+ try{
+
+  localStorage.setItem(
+   NEWS_TRANSLATE_CACHE,
+   JSON.stringify(cache)
+  );
+
+ }catch(e){}
+
+}
+
+
+/*
+ Google Translate benzeri ücretsiz
+ endpoint.
+
+ CORS nedeniyle doğrudan değil,
+ mevcut proxy üzerinden çağırıyoruz.
+*/
+
+async function translateWithGoogle(
+ title
+){
+
+ const url=
+  'https://translate.googleapis.com/translate_a/single' +
+  '?client=gtx' +
+  '&sl=auto' +
+  '&tl=tr' +
+  '&dt=t' +
+  '&q='+
+  encodeURIComponent(title);
+
+
+ const data=
+  await fetchJSON(
+   P+url,
+   10000
+  );
+
+
+ if(
+  !Array.isArray(data)||
+  !Array.isArray(data[0])
+ )
+  throw Error(
+   'Çeviri cevabı geçersiz'
+  );
+
+
+ const translated=
+  data[0]
+  .map(
+   x=>x?.[0]||''
+  )
+  .join('')
+  .trim();
+
+
+ if(!translated)
+  throw Error(
+   'Çeviri boş'
+  );
+
+
+ return translated;
+
+}
+
+
+/*
+ İkinci çeviri kaynağı.
+ Google çalışmazsa denenir.
+*/
+
+async function translateWithMyMemory(
+ title
+){
+
+ const url=
+  'https://api.mymemory.translated.net/get' +
+  '?q='+
+  encodeURIComponent(title)+
+  '&langpair=en|tr';
+
+
+ const data=
+  await fetchJSON(
+   P+url,
+   10000
+  );
+
+
+ const translated=
+  data?.responseData?.translatedText
+  ?.trim();
+
+
+ if(!translated)
+  throw Error(
+   'MyMemory çevirisi boş'
+  );
+
+
+ return translated;
+
+}
+
+
+/*
+ Gerçek çeviri + sözlük yedeği.
+*/
+
+async function translateNews(
+ title
+){
+
+ const original=
+  cleanNewsTitle(title);
+
+
+ if(!original)
+  return{
+   title:'',
+   translated:false
+  };
+
+
+ if(
+  looksTurkish(original)
+ ){
+
+  return{
+   title:original,
+   translated:false
+  };
+
+ }
+
+
+ const cache=
+  getTranslationCache();
+
+
+ const key=
+  original
+  .toLowerCase()
+  .replace(/\s+/g,' ')
+  .trim();
+
+
+ const old=
+  cache[key];
+
+
+ if(
+  old&&
+  old.text&&
+  Date.now()-old.at<
+  NEWS_TRANSLATE_CACHE_TTL
+ ){
+
+  return{
+   title:old.text,
+   translated:true
+  };
+
+ }
+
+
+ /*
+  Önce Google.
+ */
+
+ try{
+
+  const translated=
+   await translateWithGoogle(
+    original
+   );
+
+
+  /*
+   Bazen API aynı İngilizce metni
+   döndürebilir. O durumda yedek
+   servise geçiyoruz.
+  */
+
+  if(
+   translated&&
+   translated.toLowerCase()!==
+   original.toLowerCase()
+  ){
+
+   cache[key]={
+    text:translated,
+    at:Date.now()
+   };
+
+   saveTranslationCache(
+    cache
+   );
+
+   return{
+    title:translated,
+    translated:true
+   };
+
+  }
+
+ }catch(e){
+
+  console.warn(
+   'Google çeviri başarısız:',
+   e
+  );
+
+ }
+
+
+ /*
+  İkinci servis.
+ */
+
+ try{
+
+  const translated=
+   await translateWithMyMemory(
+    original
+   );
+
+
+  if(
+   translated&&
+   translated.toLowerCase()!==
+   original.toLowerCase()
+  ){
+
+   cache[key]={
+    text:translated,
+    at:Date.now()
+   };
+
+   saveTranslationCache(
+    cache
+   );
+
+   return{
+    title:translated,
+    translated:true
+   };
+
+  }
+
+ }catch(e){
+
+  console.warn(
+   'MyMemory çeviri başarısız:',
+   e
+  );
+
+ }
+
+
+ /*
+  Son çare sözlük.
+ */
+
+ const fallback=
+  fallbackTranslateNews(
+   original
+  );
+
+
+ return{
+  title:fallback,
+  translated:
+   fallback.toLowerCase()!==
+   original.toLowerCase()
+ };
+
+}
+
+
+/*
+ RSS okuyucu.
+*/
+
+async function parseRSS(
+ url,
+ source
+){
+
+ const target=
+  P+
+  url;
+
+
+ const response=
+  await fetch(
+   target,
+   {
+    cache:'no-store'
+   }
+  );
+
+
+ if(!response.ok)
+  throw Error(
+   'RSS HTTP '+response.status
+  );
+
 
  const txt=
-  await (
-   await fetch(
-    P+url,
-    {
-     cache:'no-store'
-    }
-   )
-  ).text();
+  await response.text();
+
+
+ if(!txt)
+  throw Error(
+   'RSS boş'
+  );
 
 
  const xml=
@@ -2250,37 +3343,252 @@ async function parseRSS(url,source){
   );
 
 
- const items=
-  [
-   ...xml.querySelectorAll('item')
-  ].slice(0,12);
+ if(
+  xml.querySelector('parsererror')
+ )
+  throw Error(
+   'RSS XML hatası'
+  );
 
 
- return items.map(
-  i=>({
+ let nodes=[
+  ...xml.querySelectorAll('item')
+ ];
 
-   title:
+
+ /*
+  Atom kaynakları için.
+ */
+
+ if(!nodes.length){
+
+  nodes=[
+   ...xml.querySelectorAll(
+    'entry'
+   )
+  ];
+
+ }
+
+
+ nodes=
+  nodes.slice(0,12);
+
+
+ return nodes.map(
+  i=>{
+
+   const title=
     i.querySelector('title')
     ?.textContent
-    ?.trim()||'',
+    ?.trim()||'';
 
-   link:
+
+   let link=
     i.querySelector('link')
     ?.textContent
-    ?.trim()||'#',
+    ?.trim()||'';
 
-   date:
+
+   /*
+    Atom link formatı:
+    <link href="...">
+   */
+
+   if(
+    !link
+   ){
+
+    link=
+     i.querySelector(
+      'link[href]'
+     )
+     ?.getAttribute(
+      'href'
+     )||'#';
+
+   }
+
+
+   const date=
     i.querySelector('pubDate')
     ?.textContent
-    ?.trim()||'',
+    ?.trim()
+    ||
+    i.querySelector('published')
+    ?.textContent
+    ?.trim()
+    ||
+    i.querySelector('updated')
+    ?.textContent
+    ?.trim()
+    ||
+    '';
 
-   source
 
-  })
+   return{
+
+    title:
+     cleanNewsTitle(title),
+
+    link,
+
+    date,
+
+    source
+
+   };
+
+  }
+ ).filter(
+  x=>x.title
  );
 
 }
 
+
+/*
+ Türkçe kaynakların ağırlıklı olduğu
+ haber listesi.
+
+ İngilizce kaynaklar en sona bırakılır.
+ Böylece mümkün olduğunca Türkçe
+ haberler gösterilir.
+*/
+
+const NEWS_FEEDS=[
+
+ {
+  url:
+  'https://www.trthaber.com/xml_mobile.php',
+  source:'TRT Haber',
+  translated:false,
+  priority:1
+ },
+
+ {
+  url:
+  'https://www.aa.com.tr/tr/rss/default?cat=ekonomi',
+  source:'Anadolu Ajansı',
+  translated:false,
+  priority:1
+ },
+
+ {
+  url:
+  'https://feeds.bbci.co.uk/turkce/rss.xml',
+  source:'BBC Türkçe',
+  translated:false,
+  priority:1
+ },
+
+ {
+  url:
+  'https://news.google.com/rss/search?q=Borsa%20Istanbul%20ekonomi%20finans&hl=tr&gl=TR&ceid=TR:tr',
+  source:'Google Haberler',
+  translated:false,
+  priority:1
+ },
+
+ {
+  url:
+  'https://news.google.com/rss/search?q=alt%C4%B1n%20dolar%20borsa&hl=tr&gl=TR&ceid=TR:tr',
+  source:'Google Haberler',
+  translated:false,
+  priority:1
+ },
+
+ {
+  url:
+  'https://feeds.bbci.co.uk/news/business/rss.xml',
+  source:'BBC Business',
+  translated:true,
+  priority:2
+ },
+
+ {
+  url:
+  'https://feeds.reuters.com/reuters/businessNews',
+  source:'Reuters',
+  translated:true,
+  priority:2
+ }
+
+];
+
+
+/*
+ Tek haberin tarihini
+ mümkün olduğunca düzgün göster.
+*/
+
+function formatNewsDate(
+ value
+){
+
+ if(!value)
+  return 'Tarih bilgisi yok';
+
+
+ const d=
+  new Date(value);
+
+
+ if(
+  Number.isNaN(
+   d.getTime()
+  )
+ )
+  return value;
+
+
+ return d.toLocaleString(
+  'tr-TR',
+  {
+   day:'2-digit',
+   month:'2-digit',
+   year:'numeric',
+   hour:'2-digit',
+   minute:'2-digit'
+  }
+ );
+
+}
+
+
+/*
+ Haber anahtarı.
+ Aynı haber farklı kaynaklarda
+ ufak farklarla gelirse temizlenir.
+*/
+
+function newsKey(
+ title
+){
+
+ return String(title||'')
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(
+   /[\u0300-\u036f]/g,
+   ''
+  )
+  .replace(
+   /[^a-z0-9çğıöşü\s]/gi,
+   ' '
+  )
+  .replace(
+   /\s+/g,
+   ' '
+  )
+  .trim();
+
+}
+
+
+/*
+ Haberleri getir.
+*/
 
 async function news(){
 
@@ -2292,93 +3600,73 @@ async function news(){
   `;
 
 
- /*
-  Önce doğrudan Türkçe RSS kaynakları.
- */
-
- const feeds=[
-
-  {
-   url:
-   'https://www.trthaber.com/xml_mobile.php',
-   source:'TRT Haber',
-   translated:false
-  },
-
-  {
-   url:
-   'https://www.aa.com.tr/tr/rss/default?cat=ekonomi',
-   source:'Anadolu Ajansı',
-   translated:false
-  },
-
-  {
-   url:
-   'https://feeds.bbci.co.uk/turkce/rss.xml',
-   source:'BBC Türkçe',
-   translated:false
-  },
-
-  {
-   url:
-   'https://feeds.bbci.co.uk/news/business/rss.xml',
-   source:'BBC Business',
-   translated:true
-  },
-
-  {
-   url:
-   'https://feeds.reuters.com/reuters/businessNews',
-   source:'Reuters',
-   translated:true
-  }
-
- ];
+ $('#newsTime').textContent=
+  'Kaynaklar kontrol ediliyor...';
 
 
  let all=[];
 
 
+ /*
+  Kaynakları paralel çalıştırıyoruz.
+  Bir tanesi bozulursa diğerleri beklemez.
+ */
+
+ const results=
+  await Promise.allSettled(
+   NEWS_FEEDS.map(
+    async f=>{
+
+     const items=
+      await parseRSS(
+       f.url,
+       f.source
+      );
+
+
+     return{
+      ...f,
+      items
+     };
+
+    }
+   )
+  );
+
+
+ /*
+  Başarılı kaynakları birleştir.
+ */
+
  for(
-  const f of feeds
+  const r of results
  ){
 
-  try{
+  if(
+   r.status==='fulfilled'&&
+   r.value?.items?.length
+  ){
 
-   const items=
-    await parseRSS(
-     f.url,
-     f.source
-    );
+   const f=
+    r.value;
 
 
-   if(items.length){
-
-    all=
-     all.concat(
-      items.map(x=>({
+   all=
+    all.concat(
+     f.items.map(
+      x=>({
 
        ...x,
 
-       title:
-        f.translated
-        ?
-        translateNews(x.title)
-        :
-        x.title
+       translated:
+        !!f.translated,
 
-      }))
-     );
+       priority:
+        f.priority
 
-   }
-
-  }catch(e){
-
-   console.warn(
-    'Haber kaynağı:',
-    f.source,
-    e
-   );
+      })
+     )
+    );
 
   }
 
@@ -2386,10 +3674,23 @@ async function news(){
 
 
  /*
-  Aynı haberleri temizle.
+  Önce Türkçe kaynaklar,
+  sonra çevrilen İngilizce kaynaklar.
  */
 
- const seen=new Set();
+ all.sort(
+  (a,b)=>
+   (a.priority||9)-
+   (b.priority||9)
+ );
+
+
+ /*
+  Tekrarları temizle.
+ */
+
+ const seen=
+  new Set();
 
 
  all=
@@ -2397,12 +3698,11 @@ async function news(){
    x=>{
 
     const key=
-     x.title
-     .toLowerCase()
-     .replace(
-      /\s+/g,
-      ' '
-     );
+     newsKey(x.title);
+
+
+    if(!key)
+     return false;
 
 
     if(seen.has(key))
@@ -2414,15 +3714,96 @@ async function news(){
     return true;
 
    }
+  );
+
+
+ /*
+  İngilizce haberleri gerçek zamanlı
+  olarak Türkçeye çevir.
+  Promise.all kullanıldığı için artık
+  önceki async map hatası yok.
+ */
+
+ const translatedAll=
+  await Promise.all(
+
+   all
+   .slice(0,35)
+   .map(
+    async x=>{
+
+     if(!x.translated){
+
+      return{
+       ...x,
+       title:
+        cleanNewsTitle(
+         x.title
+        ),
+       translated:false
+      };
+
+     }
+
+
+     const tr=
+      await translateNews(
+       x.title
+      );
+
+
+     return{
+      ...x,
+      title:tr.title,
+      translated:tr.translated
+     };
+
+    }
+   )
+
+  );
+
+
+ /*
+  Çeviri sonrasında da tekrar
+  kontrolü yapıyoruz.
+ */
+
+ const finalSeen=
+  new Set();
+
+
+ const finalNews=
+  translatedAll
+  .filter(
+   x=>{
+
+    const key=
+     newsKey(x.title);
+
+
+    if(!key)
+     return false;
+
+
+    if(finalSeen.has(key))
+     return false;
+
+
+    finalSeen.add(key);
+
+    return true;
+
+   }
   )
   .slice(0,20);
 
 
- if(all.length){
+ if(finalNews.length){
 
   $('#newsList').innerHTML=
 
-   all.map(
+   finalNews.map(
     x=>
     `
     <article class="newsitem">
@@ -2431,8 +3812,20 @@ async function news(){
       ${esc(x.source)}
      </span>
 
+     ${
+      x.translated
+      ?
+      `
+      <span class="news-translated">
+       TÜRKÇE
+      </span>
+      `
+      :
+      ''
+     }
+
      <a
-      href="${esc(x.link)}"
+      href="${esc(x.link||'#')}"
       target="_blank"
       rel="noopener noreferrer"
      >
@@ -2440,7 +3833,11 @@ async function news(){
      </a>
 
      <p>
-      ${esc(x.date)}
+      ${esc(
+       formatNewsDate(
+        x.date
+       )
+      )}
      </p>
 
     </article>
@@ -2460,26 +3857,133 @@ async function news(){
    );
 
 
+  /*
+   Haberleri ayrıca kısa süreli
+   önbelleğe al.
+  */
+
+  try{
+
+   localStorage.setItem(
+    NEWS_CACHE,
+    JSON.stringify({
+     at:Date.now(),
+     data:finalNews
+    })
+   );
+
+  }catch(e){}
+
+
  }else{
 
-  $('#newsList').innerHTML=
-   `
-   <div class="error">
-    Haber kaynakları şu anda yanıt vermiyor.
-    Piyasa verileri bundan etkilenmez.
-   </div>
-   `;
+  /*
+   Ağdaki kaynakların hepsi başarısızsa
+   son haber önbelleğini göster.
+  */
+
+  try{
+
+   const old=
+    JSON.parse(
+     localStorage.getItem(
+      NEWS_CACHE
+     )||'null'
+    );
+
+
+   if(
+    old?.data?.length
+   ){
+
+    $('#newsList').innerHTML=
+
+     old.data.map(
+      x=>
+      `
+      <article class="newsitem">
+
+       <span class="news-source">
+        ${esc(x.source)}
+       </span>
+
+       ${
+        x.translated
+        ?
+        `
+        <span class="news-translated">
+         ÖNBELLEK
+        </span>
+        `
+        :
+        ''
+       }
+
+       <a
+        href="${esc(x.link||'#')}"
+        target="_blank"
+        rel="noopener noreferrer"
+       >
+        ${esc(x.title)}
+       </a>
+
+       <p>
+        ${esc(
+         formatNewsDate(
+          x.date
+         )
+        )}
+       </p>
+
+      </article>
+      `
+     ).join('');
+
+
+    $('#newsTime').textContent=
+     'Son kayıtlar gösteriliyor';
+
+
+   }else{
+
+    $('#newsList').innerHTML=
+     `
+     <div class="error">
+      Haber kaynakları şu anda
+      yanıt vermiyor.
+      Piyasa verileri bundan etkilenmez.
+     </div>
+     `;
+
+    $('#newsTime').textContent=
+     'Haber servisi kullanılamıyor';
+
+   }
+
+  }catch(e){
+
+   $('#newsList').innerHTML=
+    `
+    <div class="error">
+     Haberler şu anda alınamıyor.
+    </div>
+    `;
+
+  }
 
  }
+
 
 }
 
 
 /*
-  SEKME SISTEMI
+ SEKME SİSTEMİ
 */
 
-function showTab(name){
+function showTab(
+ name
+){
 
  document
   .querySelectorAll('.tab')
@@ -2503,10 +4007,6 @@ function showTab(name){
   );
 
 
- /*
-  Geri tuşunu sadece analiz ekranında göster.
- */
-
  $('#backBtn').style.display=
   name==='analysis'
   ?
@@ -2522,7 +4022,7 @@ function showTab(name){
 
 
 /*
-  TIKLAMALAR
+ TIKLAMALAR
 */
 
 document.addEventListener(
@@ -2530,7 +4030,9 @@ document.addEventListener(
  async e=>{
 
   const tab=
-   e.target.closest('.tab');
+   e.target.closest(
+    '.tab'
+   );
 
 
   if(tab){
@@ -2644,20 +4146,21 @@ document.addEventListener(
 
 
 /*
-  GERİ TUŞU
+ GERİ TUŞU
 */
 
-$('#backBtn').onclick=()=>{
+$('#backBtn').onclick=
+ ()=>{
 
- showTab('markets');
+  showTab(
+   'markets'
+  );
 
-};
+ };
 
 
 /*
-  ANDROID / TARAYICI GERİ TUŞU
-
-  Analiz ekranındaysan önce piyasalara dön.
+ ANDROID / TARAYICI GERİ TUŞU
 */
 
 window.addEventListener(
@@ -2665,12 +4168,15 @@ window.addEventListener(
  ()=>{
 
   if(
-   $('#analysis').classList.contains(
+   $('#analysis')
+   .classList.contains(
     'active'
    )
   ){
 
-   showTab('markets');
+   showTab(
+    'markets'
+   );
 
   }
 
@@ -2679,7 +4185,7 @@ window.addEventListener(
 
 
 /*
-  Arama
+ ARAMA
 */
 
 $('#searchBtn').onclick=
@@ -2690,14 +4196,16 @@ $('#searchInput')
  .addEventListener(
   'keydown',
   e=>{
+
    if(e.key==='Enter')
     search();
+
   }
 );
 
 
 /*
-  Yenile
+ YENİLE
 */
 
 $('#refreshBtn').onclick=
@@ -2718,7 +4226,7 @@ $('#refreshBtn').onclick=
 
 
 /*
-  PWA
+ PWA
 */
 
 let deferred;
@@ -2753,7 +4261,7 @@ $('#installBtn').onclick=
 
 
 /*
-  Service Worker
+ SERVICE WORKER
 */
 
 if(
@@ -2764,11 +4272,13 @@ if(
  window.addEventListener(
   'load',
   ()=>{
+
    navigator.serviceWorker
     .register('./sw.js')
     .catch(
      ()=>{}
     );
+
   }
  );
 
@@ -2776,7 +4286,7 @@ if(
 
 
 /*
-  ILK CALISMA
+ İLK ÇALIŞMA
 */
 
 loadMarkets();
@@ -2785,7 +4295,7 @@ news();
 
 
 /*
-  Otomatik güncelleme
+ OTOMATİK GÜNCELLEME
 */
 
 setInterval(
