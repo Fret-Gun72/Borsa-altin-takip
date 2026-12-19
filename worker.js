@@ -1,37 +1,14 @@
-// Cloudflare Worker: ücretsiz CORS proxy + kenar önbelleği (Borsa Analiz Pro)
-// Kullanım: https://SENIN-WORKER.workers.dev/?url=https%3A%2F%2Fquery1.finance.yahoo.com%2F...
-const ALLOW={
-  'query1.finance.yahoo.com':30,'query2.finance.yahoo.com':30,
-  'finans.truncgil.com':60,'api.alternative.me':600,
-  'feeds.bbci.co.uk':300,'www.aa.com.tr':300,'www.trthaber.com':300,
-  'www.bloomberght.com':300,'news.google.com':300,'www.cnbc.com':300
-};
+// Cloudflare Worker: CORS proxy (yalnızca izinli alan adları, 20 sn önbellek)
+const ALLOW=['query1.finance.yahoo.com','query2.finance.yahoo.com','finans.truncgil.com','api.alternative.me','news.google.com','data-api.binance.vision','biquote.io'];
 const CORS={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,OPTIONS','Access-Control-Allow-Headers':'*'};
-
-export default {
-  async fetch(request, env, ctx) {
-    if (request.method === 'OPTIONS') return new Response(null, {headers: CORS});
-    const target = new URL(request.url).searchParams.get('url');
-    if (!target) return new Response('url parametresi gerekli', {status: 400, headers: CORS});
-    let u;
-    try { u = new URL(target); } catch { return new Response('gecersiz url', {status: 400, headers: CORS}); }
-    const ttl = ALLOW[u.hostname];
-    if (u.protocol !== 'https:' || ttl === undefined) return new Response('izin yok', {status: 403, headers: CORS});
-
-    const cache = caches.default;
-    const key = new Request(u.toString(), {method: 'GET'});
-    let res = await cache.match(key);
-    if (!res) {
-      const up = await fetch(u.toString(), {
-        headers: {'User-Agent': 'Mozilla/5.0 (compatible; BorsaAnalizPro/1.0)', 'Accept': '*/*'},
-        cf: {cacheTtl: ttl, cacheEverything: true}
-      });
-      res = new Response(up.body, up);
-      res.headers.set('Cache-Control', `public, max-age=${ttl}`);
-      if (up.ok) ctx.waitUntil(cache.put(key, res.clone()));
-    }
-    const out = new Response(res.body, res);
-    Object.entries(CORS).forEach(([k, v]) => out.headers.set(k, v));
-    return out;
-  }
-};
+export default{async fetch(req,env,ctx){
+if(req.method==='OPTIONS')return new Response(null,{headers:CORS});
+const t=new URL(req.url).searchParams.get('url');
+if(!t)return new Response('url parametresi gerekli',{status:400,headers:CORS});
+let u;try{u=new URL(t)}catch{return new Response('Geçersiz URL',{status:400,headers:CORS})}
+if(u.protocol!=='https:'||!ALLOW.includes(u.hostname))return new Response('İzin verilmeyen alan adı',{status:403,headers:CORS});
+const cache=caches.default,key=new Request(u.toString());let r=await cache.match(key);
+if(!r){const o=await fetch(u.toString(),{headers:{'User-Agent':'Mozilla/5.0 (compatible; BorsaPro/1.0)','Accept':'*/*'}});
+r=new Response(o.body,{status:o.status,headers:{'Content-Type':o.headers.get('Content-Type')||'text/plain','Cache-Control':'public, max-age=20'}});
+if(o.ok)ctx.waitUntil(cache.put(key,r.clone()))}
+const out=new Response(r.body,r);Object.entries(CORS).forEach(([k,v])=>out.headers.set(k,v));return out}};
