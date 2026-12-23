@@ -77,6 +77,11 @@ header>*{position:relative;z-index:1}
 @keyframes mq{to{transform:translateX(-50%)}}
 .bjkimg{position:absolute;right:14px;top:50%;transform:translateY(-50%);height:120px;width:auto;border-radius:14px;border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 .banner p{max-width:58%!important}
+
+.hsw{position:relative;margin:14px 0}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.hs::-webkit-scrollbar{display:none}
+.hs .hero{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.pg{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:20px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);font-size:12.5px;font-weight:800;pointer-events:none}
 </style></head><body>
 <div class="app">
 <header><div style="text-align:center"><h1 style="margin:0;font-size:26px;letter-spacing:3px">BEŞİKTAŞ</h1><div id="dt" style="margin-top:6px;color:#eef3ff;font-size:14px;font-weight:700"></div><p id="st" style="margin:2px 0 0;color:var(--m);font-size:12.5px">Haberler yükleniyor...</p></div>
@@ -160,9 +165,10 @@ let l=items;if(filt==='tr')l=l.filter(x=>x.c==='tr');else if(filt!=='all')l=l.fi
 
 if(qs)l=l.filter(x=>x.t.toLowerCase().includes(qs));
 $('bn').classList.toggle('show',filt==='bjk');
-const h=l.find(x=>x.i);
-$('hero').innerHTML=h?`<a class="hero" data-id="${h.id}" href="${esc(h.l)}" target="_blank" rel="noopener" style="background-image:url('${esc(h.i)}')"><div class="ov"></div><div class="tx"><span class="tag">${esc(LB[h.c])}</span> <span class="src">${esc(h.s)} · ${ago(h.d)}</span><h2>${esc(h.t2||h.t)}</h2></div></a>`:'';
-const rest=l.filter(x=>x!==h).slice(0,60);
+const sl=l.filter(x=>x.i).slice(0,20);
+$('hero').innerHTML=sl.length?`<div class="hsw"><div class="hs" id="hs">${sl.map(h=>`<a class="hero" data-id="${h.id}" href="${esc(h.l)}" target="_blank" rel="noopener" style="background-image:url('${esc(h.i)}')"><div class="ov"></div><div class="tx"><span class="tag">${esc(LB[h.c])}</span> <span class="src">${esc(h.s)}${FOR.includes(h.s)?' · 🌐 çevrildi':''} · ${ago(h.d)}</span><h2>${esc(h.t2||h.t)}</h2></div></a>`).join('')}</div><span class="pg" id="pg">1 / ${sl.length}</span></div>`:'';
+if(sl.length){const s=$('hs');s.onscroll=()=>{$('pg').textContent=(Math.round(s.scrollLeft/s.clientWidth)+1)+' / '+sl.length}}
+const rest=l.filter(x=>!sl.includes(x)).slice(0,60);
 $('nl').innerHTML=rest.length?rest.map(x=>`<a class="card" data-id="${x.id}" href="${esc(x.l)}" target="_blank" rel="noopener">${x.i?`<img loading="lazy" src="${esc(x.i)}" alt="" onerror="this.outerHTML='<div class=ph></div>'">`:'<div class="ph"></div>'}<div><span class="tag">${esc(LB[x.c])}</span> <span class="src">${esc(x.s)}${FOR.includes(x.s)?' · 🌐 çevrildi':''} · ${ago(x.d)}</span><h3>${esc(x.t2||x.t)}</h3>${x.x?`<p class="ds">${esc(x.x2||x.x)}</p>`:''}</div></a>`).join(''):'<div class="empty">Haber bulunamadı.</div>';translateAll(l.slice(0,61))}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filt=b.dataset.f;renderNews()};
 $('q').oninput=e=>{qs=e.target.value.toLowerCase().trim();renderNews()};
