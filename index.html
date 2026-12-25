@@ -135,7 +135,7 @@ const FEEDS=[
 let items=[],filt='all',qs='',lim=24;
 const WORKER=(new URLSearchParams(location.search).get('worker')||localStorage.getItem('kk-w')||'').replace(/\/$/,'');
 if(new URLSearchParams(location.search).get('worker'))localStorage.setItem('kk-w',WORKER);
-async function tj(u,ms=9000){const c=new AbortController(),i=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return r}finally{clearTimeout(i)}}
+async function tj(u,ms=4000){const c=new AbortController(),i=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw 0;return r}finally{clearTimeout(i)}}
 const fixU=u=>{u=String(u||'').trim();if(u.startsWith('//'))u='https:'+u;return u.replace(/^http:\/\//,'https://')};
 const strip=s=>{const e=document.createElement('textarea');e.innerHTML=String(s||'').replace(/<[^>]*>/g,' ');return e.value.replace(/\s+/g,' ').trim()};
 function parseXML(t,src,cat){const d=new DOMParser().parseFromString(t,'text/xml');
@@ -146,28 +146,28 @@ const desc=g('description')||g('summary')||'';const ce=n.getElementsByTagName('c
 return{t:g('title'),l:lk,i:fixU(img),s:src,c:cat,x:strip(desc),d:new Date(g('pubDate')||g('published')||g('updated')||Date.now()).getTime()||Date.now()}})}
 async function getFeed([src,url,cat]){
 if(url==='BJK')url=gn('Beşiktaş');
-const tries=[];
-if(WORKER)tries.push(WORKER+'/?url='+encodeURIComponent(url));
-tries.push('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url));
-tries.push('https://corsproxy.io/?url='+encodeURIComponent(url));
-tries.push('https://api.allorigins.win/raw?url='+encodeURIComponent(url));
-for(const u of tries){try{const r=await tj(u);const t=await r.text();
-if(u.includes('rss2json')){const j=JSON.parse(t);if(j.status!=='ok')continue;return j.items.slice(0,15).map(x=>({t:x.title,l:x.link,i:fixU(x.thumbnail||x.enclosure?.link||((x.content||'').match(/<img[^>]+src=["']([^"']+)/i)||[])[1]||((x.description||'').match(/<img[^>]+src=["']([^"']+)/i)||[])[1]||''),s:src,c:cat,x:strip(x.description||x.content||''),d:new Date(x.pubDate.replace(' ','T')+'Z').getTime()||Date.now()}))}
+const tries=WORKER
+?[WORKER+'/?url='+encodeURIComponent(url),'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url)]
+:['https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url),'https://corsproxy.io/?url='+encodeURIComponent(url)];
+for(const u of tries){try{const r=await tj(u,4000);const t=await r.text();
+if(u.includes('rss2json')){const j=JSON.parse(t);if(j.status!=='ok')continue;return j.items.slice(0,12).map(x=>({t:x.title,l:x.link,i:fixU(x.thumbnail||x.enclosure?.link||((x.content||'').match(/<img[^>]+src=["']([^"']+)/i)||[])[1]||((x.description||'').match(/<img[^>]+src=["']([^"']+)/i)||[])[1]||''),s:src,c:cat,x:strip(x.description||x.content||''),d:new Date(x.pubDate).getTime()||Date.now()}))}
 const out=parseXML(t,src,cat);if(out.length)return out}catch{}}
 return[]}
-async function loadNews(){$('st').textContent='Haberler güncelleniyor...';
-const res=await Promise.allSettled(FEEDS.map(getFeed));let all=[];res.forEach(r=>{if(r.status==='fulfilled')all=all.concat(r.value)});
+let newsBusy=false;
+async function mapLimit(arr,limit,fn){const out=new Array(arr.length);let next=0;async function worker(){while(next<arr.length){const i=next++;try{out[i]=await fn(arr[i])}catch{out[i]=[]}}}await Promise.all(Array.from({length:Math.min(limit,arr.length)},worker));return out}
+async function loadNews(){if(newsBusy)return;newsBusy=true;$('st').textContent='Haberler güncelleniyor...';
+try{const res=await mapLimit(FEEDS,5,getFeed);let all=[];res.forEach(x=>{if(x?.length)all=all.concat(x)});
 const seen=new Set();all.forEach((x,i)=>x.id=i);items=all.filter(x=>x.t&&x.l&&!seen.has(x.t.slice(0,60))&&seen.add(x.t.slice(0,60))).sort((a,b)=>b.d-a.d);
-$('st').textContent=items.length?`${items.length} haber · ${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}`:'Haber alınamadı';
-renderNews()}
+$('st').textContent=items.length?`${items.length} haber · ${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}`:'Haber alınamadı';renderNews()
+}finally{newsBusy=false}}
 const FOR=['BBC World','Al Jazeera','Reuters','The Guardian','Daily Mail','New York Times','Rudaw','Komsomolskaya Pravda'],TC={};
 async function trn(t){if(!t)return'';if(TC[t])return TC[t];
 const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q='+encodeURIComponent(t.slice(0,900));
 for(const x of [u,'https://corsproxy.io/?url='+encodeURIComponent(u)]){try{const j=JSON.parse(await(await tj(x,8000)).text());const r=j[0].map(a=>a[0]).join('');if(r){TC[t]=r;return r}}catch{}}return t}
-async function translateAll(list){const q=list.filter(x=>FOR.includes(x.s)&&!x.done).slice(0,24);let k=0;
-const w=async()=>{while(k<q.length){const x=q[k++];x.done=1;const[a,b]=await Promise.all([trn(x.t),trn((x.x||'').slice(0,300))]);x.t2=a;x.x2=b;
+async function translateAll(list){const q=list.filter(x=>FOR.includes(x.s)&&!x.done).slice(0,8);let k=0;
+const w=async()=>{while(k<q.length){const x=q[k++];x.done=1;const a=await trn(x.t),b=await trn((x.x||'').slice(0,300));x.t2=a;x.x2=b;
 document.querySelectorAll('[data-id="'+x.id+'"]').forEach(n=>{const e=n.querySelector('h2,h3'),p=n.querySelector('.ds');if(e)e.textContent=a;if(p)p.textContent=b})}};
-await Promise.all([w(),w(),w()])}
+await w()}
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+' dk':m<1440?Math.round(m/60)+' sa':Math.round(m/1440)+' gün'};
 const LB={tr:'Türkiye',eko:'Ekonomi',world:'Dünya',spor:'Spor',bjk:'Beşiktaş'};
 function renderNews(){
